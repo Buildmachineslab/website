@@ -39,6 +39,37 @@ mkdirSync(OUT, { recursive: true });
 
 const raw = readFileSync(SRC, 'utf8');
 
+/**
+ * The full lockup (public/logo.svg — what the site header shows) on a square.
+ *
+ * Its 12.5:1 ratio looks hostile to a circular crop, but the geometry is
+ * kinder than it appears: a short strip through the VERTICAL CENTRE of a
+ * circle can span nearly the full diameter. At 80px tall on a 1000px canvas
+ * the available chord is ~996px, so the lockup runs to 880px — far larger
+ * than the 707px a square would be limited to.
+ *
+ * Legible on a profile page; still too small in a 48px timeline avatar, which
+ * no arrangement of a 12.5:1 lockup can fix.
+ */
+async function lockup() {
+  const svg = readFileSync('public/logo.svg', 'utf8');
+  const w = Math.round(SIZE * 0.88);
+  const strip = await sharp(Buffer.from(svg), { density: 900 })
+    .resize({ width: w, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+
+  const file = `${OUT}/buildmachineslab-avatar-lockup-on-paper.jpg`;
+  const info = await sharp({
+    create: { width: SIZE, height: SIZE, channels: 3, background: PAPER },
+  })
+    .composite([{ input: strip, gravity: 'centre' }])
+    .jpeg({ quality: 95, chromaSubsampling: '4:4:4' })
+    .toFile(file);
+  console.log(`${file}  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)} KB`);
+}
+await lockup();
+
 for (const v of variants) {
   // Drop the media-query stylesheet and pin the fill, so the render cannot
   // depend on an ambient colour scheme the renderer does not have.
