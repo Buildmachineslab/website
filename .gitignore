@@ -15,10 +15,18 @@ worker-configuration.d.ts
 #   by the site are extracted into public/projects/ and committed there.
 *.zip
 
-# A checkout of the Subterra benchmark, which has its own public repository
-# (github.com/Badri1401/Tunnel_RSS) and carries a Python virtualenv.
-# Nesting it here would vendor a second project into this one.
+# Research working directories. Each of these is a separate project with its
+# own repository and its own release schedule; none of them belong to the
+# website. Ignoring the .zip is not enough — unpacking one next to the site
+# is what actually pulls it into `git add -A`.
+#
+#   Subterra/         checkout of github.com/Badri1401/Tunnel_RSS (+ a venv)
+#   mining_env_clean/ unpacked MineXplore submission
 Subterra/
+mining_env_clean/
+mining_env*/
+sentinel_arxiv/
+LAGAT_LNS2_RL_WS/
 
 # environment
 .env
