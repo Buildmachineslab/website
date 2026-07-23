@@ -27,3 +27,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
