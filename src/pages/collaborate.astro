@@ -54,11 +54,17 @@ const fields = [
     {
       !isLive && (
         <div class="notice">
-          <p class="mono notice__label">Form endpoint not configured</p>
+          <p class="mono notice__label">This form is not accepting submissions yet</p>
           <p class="small notice__body">
-            Add a Formspree endpoint to <code>formEndpoint</code> in
-            <code>src/data/site.ts</code> to enable submissions. The form below
-            is disabled until then, so nothing is lost silently.
+            It is disabled rather than silently discarding what you write.
+            {site.email ? (
+              <>
+                {' '}Please email <a class="link" href={`mailto:${site.email}`}>{site.email}</a>{' '}
+                instead — we read everything that arrives there.
+              </>
+            ) : (
+              ' Please check back shortly.'
+            )}
           </p>
         </div>
       )
