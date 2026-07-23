@@ -5,6 +5,10 @@ node_modules/
 dist/
 .astro/
 
+# wrangler's local state / dev cache (the deploy config itself IS committed)
+.wrangler/
+worker-configuration.d.ts
+
 # Research source material, not website code.
 #   mining_env_submission.zip is 61 MB (past GitHub's 50 MB warning), and
 #   sentinel_arxiv.zip is the SENTINEL paper source. The figures actually used

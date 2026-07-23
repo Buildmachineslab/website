@@ -1,0 +1,26 @@
+{
+  // Deployment config for Cloudflare Workers Static Assets.
+  //
+  // WHY THIS FILE EXISTS: without it, `wrangler deploy` finds no config, runs
+  // `astro add cloudflare` inside the build container, and converts the site to
+  // server-rendered mode. Those edits live only in the container, so the whole
+  // setup re-ran on every build and the deployed output never matched a local
+  // one. Committing the config makes the build deterministic.
+  //
+  // NOTE there is deliberately no `main` entry. This site is 8 pre-rendered
+  // pages with no server logic, so it deploys as an assets-only Worker —
+  // no adapter, no SSR, no `nodejs_compat`, and none of the sharp-at-runtime
+  // or SESSION-KV-binding warnings that the server build produced.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buildmachineslabsite",
+  "compatibility_date": "2026-07-23",
+  "assets": {
+    "directory": "./dist",
+    // Serves the site's own dist/404.html for unmatched routes rather than
+    // Cloudflare's generic error page.
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
