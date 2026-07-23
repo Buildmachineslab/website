@@ -8,10 +8,13 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "12",
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/comfortaa": "^5.3.0",
     "@fontsource-variable/inter": "^5.1.1",
@@ -24,6 +27,7 @@
     "sharp": "^0.33.5"
   },
   "devDependencies": {
-    "potrace": "^2.1.8"
+    "potrace": "^2.1.8",
+    "wrangler": "^4.113.0"
   }
 }
