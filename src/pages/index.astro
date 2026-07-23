@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Team from '../components/Team.astro';
+import { projects } from '../data/projects';
+
+/**
+ * The homepage is an index, sized to land inside one screen: masthead ->
+ * tagline -> three projects across -> team -> one-line footer.
+ *
+ * Deliberately absent: a second "what we do" statement (the tagline already
+ * says it) and a team intro paragraph. Both were removed as redundant rather
+ * than shrunk.
+ */
+---
+
+<Base>
+  <Intro />
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <p class="sect-label">Work</p>
+      <div class="work__rows">
+        {projects.map((project) => <ProjectRow project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <Team />
+</Base>
+
+<style>
+  .work {
+    padding-bottom: var(--section-y);
+  }
+
+  .work__rows {
+    margin-top: 0.35rem;
+  }
+</style>

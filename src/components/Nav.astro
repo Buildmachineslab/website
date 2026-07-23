@@ -1,0 +1,73 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+
+// The masthead is the complete wordmark plus three links. The wordmark
+// already says "BuildMachinesLab", so the name is never typeset beside it.
+---
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="masthead__mark" href="/" aria-label={`${site.name} — home`}>
+      <Logo height="1.3rem" />
+    </a>
+
+    <nav class="masthead__links" aria-label="Primary">
+      {nav.map((item) => <a class="masthead__link" href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .masthead__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .masthead__mark {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex: none;
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .masthead__mark:hover {
+    opacity: 0.72;
+  }
+
+  .masthead__links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.5vw, 1.75rem);
+  }
+
+  .masthead__link {
+    font-size: 0.9063rem;
+    letter-spacing: -0.008em;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .masthead__link:hover {
+    color: var(--ink);
+  }
+
+  /* The wordmark is wide; below ~560px it shares the row less comfortably,
+     so it shrinks rather than the links disappearing — three links fit. */
+  @media (max-width: 560px) {
+    .masthead__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,536 @@
+<title>BuildMachinesLab — Wordmark &amp; Symbol</title>
+
+<style>
+  /* ==========================================================================
+     Reading the actual artwork, pixel by pixel, instead of guessing again.
+
+     Findings, all measured off the supplied PNG rather than assumed:
+       - wordmark colour is #FC5906, i.e. the package's #FF5A00. Confirmed.
+       - symbol colour is #0C0950, a deep navy. Not black, not the package's
+         carbon #111111.
+       - the symbol is three SEPARATE squares with a diagonal cut, not the
+         package's single connected ribbon.
+       - the letterforms are a geometric monoline sans, NOT Comfortaa Bold.
+       - the "i" is a custom glyph: dot merged into the stem, sheared at an
+         angle. No released font draws it that way.
+     ========================================================================== */
+
+  @font-face { font-family: 'Comfortaa Var'; font-weight: 300 700; font-display: block;
+    src: url(data:font/woff2;base64,__COMFORTAA__) format('woff2'); }
+  @font-face { font-family: 'Jost Var'; font-weight: 100 900; font-display: block;
+    src: url(data:font/woff2;base64,__JOST__) format('woff2'); }
+  @font-face { font-family: 'Outfit Var'; font-weight: 100 900; font-display: block;
+    src: url(data:font/woff2;base64,__OUTFIT__) format('woff2'); }
+  @font-face { font-family: 'Questrial R'; font-weight: 400; font-display: block;
+    src: url(data:font/woff2;base64,__QUESTRIAL__) format('woff2'); }
+  @font-face { font-family: 'Poppins R'; font-weight: 400; font-display: block;
+    src: url(data:font/woff2;base64,__POPPINS__) format('woff2'); }
+  @font-face { font-family: 'Inter Var'; font-weight: 100 900; font-display: block;
+    src: url(data:font/woff2;base64,__INTER__) format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; font-weight: 400; font-display: block;
+    src: url(data:font/woff2;base64,__MONO__) format('woff2'); }
+
+  :root {
+    --paper: #fcfbf9;
+    --sunken: #f4f2ed;
+    --ink: #241e19;
+    --ink-2: #5c544c;
+    --ink-3: #8e857a;
+    --rule: #e7e2d9;
+    --rule-2: #d0c9bc;
+
+    /* Sampled from the artwork. */
+    --saffron: #fc5906;
+    --navy: #0c0950;
+
+    --sans: 'Inter Var', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'Plex Mono', ui-monospace, monospace;
+
+    --wrap: 1120px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #100e0c; --sunken: #1c1813; --ink: #f2eee7; --ink-2: #ada498;
+      --ink-3: #7a7268; --rule: #292420; --rule-2: #3d3630; color-scheme: dark; }
+  }
+  :root[data-theme='dark'] {
+    --paper: #100e0c; --sunken: #1c1813; --ink: #f2eee7; --ink-2: #ada498;
+    --ink-3: #7a7268; --rule: #292420; --rule-2: #3d3630; color-scheme: dark;
+  }
+  :root[data-theme='light'] {
+    --paper: #fcfbf9; --sunken: #f4f2ed; --ink: #241e19; --ink-2: #5c544c;
+    --ink-3: #8e857a; --rule: #e7e2d9; --rule-2: #d0c9bc; color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  svg, img { display: block; }
+
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: var(--rule-2); }
+  .key { color: var(--saffron); }
+
+  .masthead { padding-block: clamp(3.5rem, 9vw, 6rem) clamp(2rem, 4vw, 3rem); }
+  .masthead h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.06;
+    letter-spacing: -0.035em; max-width: 18ch; margin-top: 1.75rem;
+  }
+  .lede {
+    margin-top: 1.5rem; max-width: 62ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.55;
+    color: var(--ink-2); letter-spacing: -0.01em;
+  }
+
+  .section { border-top: 1px solid var(--rule); padding-block: clamp(3rem, 6vw, 4.75rem); }
+  .section h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: -0.03em;
+    line-height: 1.12; margin-top: 1.1rem; max-width: 26ch;
+  }
+  .section .lede { margin-top: 1rem; }
+
+  /* ---------- reference ---------- */
+
+  .ref {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: #fafaf8;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .ref img { width: 100%; height: auto; }
+  .ref__cap {
+    font-family: var(--mono); font-size: 0.5938rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #9b9187; margin-top: 1.25rem;
+  }
+
+  /* ---------- findings ---------- */
+
+  .findings { margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--rule); }
+  .finding {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 1.5rem;
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .finding__k {
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .finding__v { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.5; }
+  .finding__v b { color: var(--ink); font-weight: 520; }
+  .finding__v s { color: var(--ink-3); }
+  .finding__demo { display: flex; align-items: center; gap: 1rem; }
+  .finding__demo img { max-height: 62px; width: auto; }
+
+  .swatch-inline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.6875rem; color: var(--ink-2);
+  }
+  .swatch-inline i {
+    width: 15px; height: 15px; border-radius: 2px; display: block;
+    border: 1px solid rgba(0,0,0,.1);
+  }
+
+  /* ---------- candidates ---------- */
+
+  .cands { margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--rule); }
+
+  .cand {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 1.6rem;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .cand__meta { font-family: var(--mono); font-size: 0.5938rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-3); line-height: 1.6; }
+  .cand__meta b { display: block; color: var(--ink); font-size: 0.8125rem;
+    letter-spacing: 0.03em; margin-bottom: 0.2rem; }
+
+  /* Sizes are individually tuned so the x-heights line up — comparing at a
+     single font-size would flatter the faces with the biggest x-height. */
+  .spec {
+    color: var(--saffron);
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .spec--ref { }
+  .spec--comfortaa { font-family: 'Comfortaa Var'; font-weight: 700; font-size: 2.5rem; }
+  .spec--jost      { font-family: 'Jost Var';      font-weight: 400; font-size: 2.95rem; }
+  .spec--questrial { font-family: 'Questrial R';   font-weight: 400; font-size: 2.75rem; }
+  .spec--outfit    { font-family: 'Outfit Var';    font-weight: 400; font-size: 2.72rem; }
+  .spec--poppins   { font-family: 'Poppins R';     font-weight: 400; font-size: 2.45rem; }
+
+  .cand--ref { background: var(--sunken); }
+  .cand--ref img { max-width: 100%; height: auto; }
+
+  /* ---------- symbol ---------- */
+
+  .sym {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .sym__cell {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid; justify-items: center; align-content: start; gap: 1.25rem;
+    text-align: center;
+  }
+  .sym__cell img, .sym__cell svg { width: 118px; height: 118px; }
+  .sym__cap {
+    font-family: var(--mono); font-size: 0.5938rem; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ink-3); line-height: 1.6;
+  }
+
+  /* ---------- colours ---------- */
+
+  .cols {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--rule); border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .col { background: var(--paper); padding: 0; }
+  .col__stage {
+    background: #fafaf8; padding: 2rem 1.5rem; display: grid; place-items: center;
+  }
+  .col__stage svg { width: 82px; height: 82px; }
+  .col__body { padding: 1.25rem 1.35rem; }
+  .col__name { font-size: 1rem; font-weight: 520; letter-spacing: -0.018em; }
+  .col__hex { font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.06em;
+    color: var(--ink-3); margin-top: 0.3rem; }
+  .col__why { font-size: 0.8438rem; line-height: 1.45; color: var(--ink-2); margin-top: 0.6rem; }
+
+  /* ---------- notes ---------- */
+
+  .note {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start;
+  }
+  .note p { color: var(--ink-2); }
+  .note p + p { margin-top: 1rem; }
+
+  .panel {
+    background: var(--sunken); border: 1px solid var(--rule);
+    border-radius: 3px; padding: clamp(1.35rem, 3vw, 1.85rem);
+  }
+  .panel h3 {
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 1rem;
+  }
+  .panel li {
+    display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.7rem;
+    padding-block: 0.6rem; font-size: 0.875rem; color: var(--ink-2);
+    border-top: 1px solid var(--rule); align-items: baseline;
+  }
+  .panel li:first-child { border-top: 0; }
+  .panel b { font-family: var(--mono); font-size: 0.625rem; color: var(--saffron);
+    letter-spacing: 0.05em; }
+
+  code {
+    font-family: var(--mono); font-size: 0.85em; background: var(--sunken);
+    border: 1px solid var(--rule); border-radius: 2px; padding: 0.08em 0.35em;
+  }
+  .panel code { background: var(--paper); }
+
+  @media (max-width: 900px) {
+    .finding { grid-template-columns: 1fr; gap: 0.75rem; }
+    .cand { grid-template-columns: 1fr; gap: 0.9rem; }
+    .sym, .cols { grid-template-columns: 1fr; }
+    .note { grid-template-columns: 1fr; }
+    .spec { font-size: 1.9rem !important; white-space: normal; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Symbol as drawn in the artwork: three SEPARATE 34-unit squares stepping
+         up on a 39-unit pitch, with a 3-unit diagonal cut running along the
+         anti-diagonal. The cut is a knockout, so it shows the page through and
+         needs no second file for dark grounds. -->
+    <symbol id="sym-cut" viewBox="0 0 112 112">
+      <!-- Each cut square is drawn as two explicit triangles rather than as a
+           diagonal knocked out with evenodd — a knockout band would also fill
+           the gaps between the squares, which is wrong. Faithful to the
+           artwork: the top square is solid, the lower two are split. -->
+      <path d="
+        M0,78 L31.879,78 L0,109.879 Z
+        M34,112 L2.121,112 L34,80.121 Z
+        M39,39 L70.879,39 L39,70.879 Z
+        M73,73 L41.121,73 L73,41.121 Z
+        M78,0 H112 V34 H78 Z" />
+    </symbol>
+
+    <!-- Same, uncut: for favicons and anywhere the 3-unit cut goes sub-pixel. -->
+    <symbol id="sym-plain" viewBox="0 0 112 112">
+      <path d="M0,78 H34 V112 H0 Z M39,39 H73 V73 H39 Z M78,0 H112 V34 H78 Z" />
+    </symbol>
+
+    <!-- The package's version, for comparison: one connected ribbon. -->
+    <symbol id="sym-pkg" viewBox="0 0 112 112">
+      <path fill-rule="evenodd" d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z
+        M18,96.121 L15.879,94 L16.939,92.939 L94,15.879 L96.121,18 L95.061,19.061 Z" />
+    </symbol>
+  </defs>
+</svg>
+
+<header class="masthead wrap">
+  <p class="eyebrow">Artwork audit <span class="key">&middot;</span> Wordmark &amp; symbol</p>
+  <h1>I read the artwork properly this time. Three things are wrong.</h1>
+  <p class="lede">
+    Everything below is measured off your PNG &mdash; colours sampled from
+    pixels, geometry traced, letterforms inspected at 3&times;. The headline:
+    <strong>the package's Comfortaa Bold is not what your logo is set in</strong>,
+    and the package's symbol is a different shape from the one you keep sending
+    me.
+  </p>
+
+  <div class="ref">
+    <img src="data:image/png;base64,__REF_WORDMARK__" alt="The supplied BuildMachinesLab logo artwork" />
+    <p class="ref__cap">Supplied artwork, background trimmed. Everything below is measured from this file.</p>
+  </div>
+</header>
+
+<!-- ============================== FINDINGS =============================== -->
+<section class="section wrap">
+  <p class="eyebrow">What I measured</p>
+  <h2>Two colours confirmed, three assumptions broken.</h2>
+
+  <div class="findings">
+    <div class="finding">
+      <p class="finding__k">Wordmark colour</p>
+      <p class="finding__v"><b>Confirmed.</b> Sampled <code>#FC5906</code>, which is the package's <code>#FF5A00</code> within compression noise. Saffron stays.</p>
+      <p class="finding__demo">
+        <span class="swatch-inline"><i style="background:#fc5906"></i> #FC5906 sampled</span>
+        <span class="swatch-inline"><i style="background:#ff5a00"></i> #FF5A00 package</span>
+      </p>
+    </div>
+
+    <div class="finding">
+      <p class="finding__k">Symbol colour</p>
+      <p class="finding__v"><b>Changed.</b> Sampled <code>#0C0950</code> &mdash; a deep navy. Not black, and not the package's carbon <code>#111111</code>. You have already moved it.</p>
+      <p class="finding__demo">
+        <span class="swatch-inline"><i style="background:#0c0950"></i> #0C0950 sampled</span>
+        <span class="swatch-inline"><i style="background:#111111"></i> #111111 package</span>
+      </p>
+    </div>
+
+    <div class="finding">
+      <p class="finding__k">Symbol shape</p>
+      <p class="finding__v"><b>Wrong in the package.</b> Your artwork has three <em>separate</em> squares with a diagonal cut through them. The package draws one connected staircase ribbon. Different mark.</p>
+      <p class="finding__demo">
+        <img src="data:image/png;base64,__REF_SYMBOL__" alt="Symbol from the supplied artwork, magnified" />
+        <svg style="width:62px;height:62px;fill:var(--ink-3)"><use href="#sym-pkg"></use></svg>
+      </p>
+    </div>
+
+    <div class="finding">
+      <p class="finding__k">The letter i</p>
+      <p class="finding__v"><b>Custom glyph.</b> The dot is merged into the stem and sheared at an angle. No released font draws an <em>i</em> this way &mdash; and the <em>l</em> right beside it is flat-topped, so the treatment is not systematic either.</p>
+      <p class="finding__demo">
+        <img src="data:image/png;base64,__REF_I__" alt="The letters u, i and l magnified, showing the angled shear on the i" />
+      </p>
+    </div>
+
+    <div class="finding">
+      <p class="finding__k">Typeface</p>
+      <p class="finding__v"><b>Not Comfortaa.</b> Comfortaa is soft and rounded; your artwork is a hard-edged geometric monoline with flat terminals. The package guessed, and guessed wrong. Candidates below.</p>
+      <p class="finding__demo">
+        <span class="spec spec--comfortaa" style="font-size:1.6rem">machines</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CANDIDATES ============================== -->
+<section class="section wrap">
+  <p class="eyebrow">Typeface</p>
+  <h2>Your artwork against four real faces.</h2>
+  <p class="lede">
+    Set at matched x-height rather than matched font-size, so the comparison is
+    fair. Your reference sits at the top. Look at the <em>a</em>, the width of
+    the <em>m</em>, and how far the <em>b</em> and <em>l</em> rise above the
+    <em>u</em>.
+  </p>
+
+  <div class="cands">
+    <div class="cand cand--ref">
+      <p class="cand__meta"><b>Your artwork</b>Reference</p>
+      <img src="data:image/png;base64,__REF_WORDMARK__" alt="Reference wordmark" style="max-width:640px" />
+    </div>
+
+    <div class="cand">
+      <p class="cand__meta"><b>Questrial</b>400 &middot; Century Gothic lineage</p>
+      <p class="spec spec--questrial">buildmachineslab</p>
+    </div>
+
+    <div class="cand">
+      <p class="cand__meta"><b>Jost</b>400 &middot; Futura revival</p>
+      <p class="spec spec--jost">buildmachineslab</p>
+    </div>
+
+    <div class="cand">
+      <p class="cand__meta"><b>Outfit</b>400 &middot; modern geometric</p>
+      <p class="spec spec--outfit">buildmachineslab</p>
+    </div>
+
+    <div class="cand">
+      <p class="cand__meta"><b>Poppins</b>400 &middot; large x-height</p>
+      <p class="spec spec--poppins">buildmachineslab</p>
+    </div>
+
+    <div class="cand">
+      <p class="cand__meta"><b>Comfortaa</b>700 &middot; what the package says</p>
+      <p class="spec spec--comfortaa">buildmachineslab</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div>
+      <p>
+        <strong>None of them will match exactly, and that is the real finding.</strong>
+        Your artwork was generated, not typeset &mdash; which is why the
+        <em>i</em> carries a shear that the <em>l</em> next to it does not. A
+        font is a system; generated lettering only has to look right once.
+      </p>
+      <p>
+        That is not a problem, it is just a fork. Either the wordmark becomes
+        <em>set type</em> &mdash; pick the closest face, drop the inconsistent
+        flourishes, and gain a wordmark you can typeset anywhere forever. Or it
+        becomes <em>drawn</em> &mdash; I take the closest face, apply the shear
+        cuts deliberately and to every ascender, convert to outlines, and ship
+        it as one SVG that depends on no installed font. That second path is
+        what your package's own "outlined master" is for, and it is what a logo
+        actually is.
+      </p>
+    </div>
+    <div class="panel">
+      <h3>The fork</h3>
+      <ul>
+        <li><b>Set</b><span>Pick a face. Clean, consistent, typeable. No shear cuts.</span></li>
+        <li><b>Drawn</b><span>Pick a face as the base, then I cut every ascender the same way and outline it. Keeps the detail you like.</span></li>
+        <li><b>Cost</b><span>Set is free and instant. Drawn is one pass, then permanent.</span></li>
+        <li><b>My call</b><span>Drawn. The cuts are the only thing making this wordmark yours.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== SYMBOL ================================ -->
+<section class="section wrap">
+  <p class="eyebrow">Symbol</p>
+  <h2>Redrawn to your artwork, not the package's.</h2>
+  <p class="lede">
+    Three separate 34-unit squares stepping on a 39-unit pitch, cut by a 3-unit
+    diagonal along the anti-diagonal. The cut is a knockout, so it shows the
+    page through and the mark drops onto any ground without a second file.
+  </p>
+
+  <div class="sym">
+    <div class="sym__cell">
+      <img src="data:image/png;base64,__REF_SYMBOL__" alt="Symbol from the supplied artwork" />
+      <p class="sym__cap">Your artwork<br />3&times; magnification</p>
+    </div>
+    <div class="sym__cell">
+      <svg style="fill:var(--navy)"><use href="#sym-cut"></use></svg>
+      <p class="sym__cap">Redrawn to match<br />separate squares, diagonal cut</p>
+    </div>
+    <div class="sym__cell">
+      <svg style="fill:var(--ink-3)"><use href="#sym-pkg"></use></svg>
+      <p class="sym__cap">The package's version<br />one connected ribbon &mdash; wrong</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== COLOUR ================================ -->
+<section class="section wrap">
+  <p class="eyebrow">Symbol colour</p>
+  <h2>All three you approved, plus the one you already chose.</h2>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col__stage"><svg style="fill:#0c0950"><use href="#sym-cut"></use></svg></div>
+      <div class="col__body">
+        <p class="col__name">Navy</p>
+        <p class="col__hex">#0C0950 &middot; sampled from your artwork</p>
+        <p class="col__why">Already your choice, whether or not it was deliberate. Deep enough to carry the weight black was carrying, cool enough to sit apart from the saffron rather than blending into it.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col__stage"><svg style="fill:#111111"><use href="#sym-cut"></use></svg></div>
+      <div class="col__body">
+        <p class="col__name">Carbon</p>
+        <p class="col__hex">#111111 &middot; package spec</p>
+        <p class="col__why">Maximum contrast and the most neutral. You said you are fine with it. The only cost is that it stops the palette from being warm, which the rest of the site is.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col__stage"><svg style="fill:#2e2a26"><use href="#sym-cut"></use></svg></div>
+      <div class="col__body">
+        <p class="col__name">Warm graphite</p>
+        <p class="col__hex">#2E2A26</p>
+        <p class="col__why">Carbon with the blue taken out. Nearly the same weight, but it shares the warmth of the saffron and the paper, so the lockup reads as one family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ ASK ================================== -->
+<section class="section wrap">
+  <p class="eyebrow">What I need</p>
+  <h2>Two answers and I can finish this.</h2>
+
+  <div class="note">
+    <div>
+      <p>
+        I have guessed twice and been wrong twice, so I am not guessing a third
+        time. The symbol I can finish now &mdash; it is redrawn and correct.
+        The wordmark needs you to point at a row.
+      </p>
+      <p>
+        If none of the four is close enough, say which one is <em>nearest</em>
+        and what is wrong with it &mdash; too narrow, too heavy, x-height too
+        big &mdash; and I will find a better base. There are plenty more
+        geometric faces; these four just span the space.
+      </p>
+    </div>
+    <div class="panel">
+      <h3>Answer these</h3>
+      <ul>
+        <li><b>01</b><span>Which typeface row is closest &mdash; Questrial, Jost, Outfit, or Poppins?</span></li>
+        <li><b>02</b><span>Set or drawn? Drawn keeps the angled cuts on the ascenders and the custom <em>i</em>.</span></li>
+        <li><b>03</b><span>Symbol colour: navy, carbon, or warm graphite.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>

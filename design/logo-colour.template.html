@@ -1,0 +1,999 @@
+<title>BuildMachinesLab — Symbol Colour</title>
+
+<style>
+  /* ==========================================================================
+     Rebuilt against the supplied logo package, which settles everything the
+     first pass had to guess at:
+
+       typeface   Comfortaa Bold 700     (not Jost)
+       saffron    #FF5A00                (not #F26522)
+       symbol     one stepped ribbon with a diagonal seam knocked out of it
+                  (not three separate squares)
+       geometry   44-unit module, 34-unit offset, 3-unit seam
+
+     Everything below is built from the package's own numbers. The one open
+     question is the symbol colour: the package specifies carbon #111111, and
+     that is the black coming out.
+     ========================================================================== */
+
+  @font-face {
+    font-family: 'Comfortaa Var';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: block;
+    src: url(data:font/woff2;base64,__COMFORTAA__) format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Inter Var';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: block;
+    src: url(data:font/woff2;base64,__INTER__) format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(data:font/woff2;base64,__MONO__) format('woff2');
+  }
+
+  :root {
+    --paper: #fcfbf9;
+    --sunken: #f4f2ed;
+    --ink: #241e19;
+    --ink-2: #5c544c;
+    --ink-3: #8e857a;
+    --rule: #e7e2d9;
+    --rule-2: #d0c9bc;
+
+    /* Locked by the package. */
+    --saffron: #ff5a00;
+
+    /* Warm dark ground for every inverted test. Lifted off zero so it reads
+       as brown rather than as black. */
+    --dark: #201a14;
+
+    --sans: 'Inter Var', ui-sans-serif, system-ui, sans-serif;
+    --logo: 'Comfortaa Var', 'Comfortaa', ui-rounded, sans-serif;
+    --mono: 'Plex Mono', ui-monospace, monospace;
+
+    --wrap: 1120px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #100e0c;
+      --sunken: #1c1813;
+      --ink: #f2eee7;
+      --ink-2: #ada498;
+      --ink-3: #7a7268;
+      --rule: #292420;
+      --rule-2: #3d3630;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    --paper: #100e0c;
+    --sunken: #1c1813;
+    --ink: #f2eee7;
+    --ink-2: #ada498;
+    --ink-3: #7a7268;
+    --rule: #292420;
+    --rule-2: #3d3630;
+    color-scheme: dark;
+  }
+
+  :root[data-theme='light'] {
+    --paper: #fcfbf9;
+    --sunken: #f4f2ed;
+    --ink: #241e19;
+    --ink-2: #5c544c;
+    --ink-3: #8e857a;
+    --rule: #e7e2d9;
+    --rule-2: #d0c9bc;
+    color-scheme: light;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: var(--rule-2);
+  }
+
+  .key {
+    color: var(--saffron);
+  }
+
+  /* ---------- the lockup ----------
+     Proportions taken from the package master: symbol 112 units against a
+     150-unit font size, 45 units of clearance, shared baseline. */
+
+  .lockup {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+    font-size: var(--size, 2.4rem);
+  }
+
+  .lockup svg {
+    width: 0.747em;
+    height: 0.747em;
+    flex: none;
+    fill: var(--mark, var(--saffron));
+  }
+
+  .lockup span {
+    font-family: var(--logo);
+    font-weight: var(--wt, 700);
+    font-size: 1em;
+    line-height: 1;
+    letter-spacing: -0.0333em;
+    color: var(--saffron);
+    white-space: nowrap;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding-block: clamp(3.5rem, 9vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .masthead h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    max-width: 17ch;
+    margin-top: 1.75rem;
+  }
+
+  .lede {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+  }
+
+  .section {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .section h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-top: 1.1rem;
+    max-width: 24ch;
+  }
+
+  .section .lede {
+    margin-top: 1rem;
+  }
+
+  /* ---------- corrections ---------- */
+
+  .fixes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .fix {
+    background: var(--paper);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .fix dt {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.7rem;
+  }
+
+  .fix dd {
+    margin: 0;
+    font-size: 0.9063rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .fix s {
+    color: var(--ink-3);
+    text-decoration-thickness: 1px;
+  }
+
+  .fix b {
+    color: var(--ink);
+    font-weight: 520;
+  }
+
+  /* ---------- symbol anatomy ---------- */
+
+  .anatomy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cell {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .cell__label {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .cell__stage {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+  }
+
+  .sym-lg {
+    width: 132px;
+    height: 132px;
+    fill: var(--saffron);
+  }
+
+  .construction {
+    position: relative;
+    width: 176px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 34-unit offset grid — the spacing the three modules step by, so the
+     corners land on gridlines. 34/112 = 30.36%. */
+  .construction::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 30.36% 30.36%;
+    border: 1px solid var(--rule-2);
+  }
+
+  .construction svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    fill: var(--saffron);
+  }
+
+  /* ---------- colour options ---------- */
+
+  .options {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .option {
+    border-bottom: 1px solid var(--rule);
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .option__meta {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .chip {
+    width: 46px;
+    height: 46px;
+    border-radius: 3px;
+    flex: none;
+    background: var(--mark);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .option__letter {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--saffron);
+  }
+
+  .option__name {
+    font-size: 1.05rem;
+    font-weight: 520;
+    letter-spacing: -0.018em;
+    margin-top: 0.15rem;
+  }
+
+  .option__hex {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-top: 0.3rem;
+    line-height: 1.6;
+  }
+
+  .option__why {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+    margin-top: 0.6rem;
+  }
+
+  .option__tests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .test {
+    padding: clamp(1.25rem, 2.5vw, 1.9rem);
+    display: grid;
+    place-items: center;
+    min-height: 118px;
+  }
+
+  .test--light {
+    background: #fafaf7;
+  }
+
+  .test--dark {
+    background: var(--dark);
+  }
+
+  .test--light .lockup {
+    --mark: var(--mark-light);
+    --size: 1.5rem;
+  }
+
+  .test--dark .lockup {
+    --mark: var(--mark-dark);
+    --size: 1.5rem;
+  }
+
+  /* ---------- seam ---------- */
+
+  .seam {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .seam__cell {
+    background: var(--paper);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .seam__cell svg {
+    fill: var(--saffron);
+  }
+
+  .seam__cap {
+    font-family: var(--mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+  /* ---------- weight ---------- */
+
+  .weights {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .weight {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 1.5rem;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .weight__label {
+    font-family: var(--mono);
+    font-size: 0.5938rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+
+  .weight__label b {
+    display: block;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+
+  .weight .lockup {
+    --size: clamp(1.5rem, 3.2vw, 2.2rem);
+    --mark: var(--rec-mark);
+  }
+
+  /* ---------- sizes ---------- */
+
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--sunken);
+  }
+
+  .size {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  .size .lockup {
+    --mark: var(--rec-mark);
+  }
+
+  .size__cap {
+    font-family: var(--mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  /* ---------- notes ---------- */
+
+  .note {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .note p + p {
+    margin-top: 1rem;
+  }
+
+  .note p {
+    color: var(--ink-2);
+  }
+
+  .panel {
+    background: var(--sunken);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+  }
+
+  .panel h3 {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+  }
+
+  .panel li {
+    display: grid;
+    grid-template-columns: 5.4rem 1fr;
+    gap: 0.7rem;
+    padding-block: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .panel li:first-child {
+    border-top: 0;
+  }
+
+  .panel b {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    color: var(--saffron);
+    letter-spacing: 0.05em;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--sunken);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.08em 0.35em;
+  }
+
+  .panel code {
+    background: var(--paper);
+  }
+
+  @media (max-width: 900px) {
+    .fixes,
+    .seam {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .anatomy,
+    .note {
+      grid-template-columns: 1fr;
+    }
+    .option {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .option__tests {
+      grid-template-columns: 1fr;
+    }
+    .weight {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fixes,
+    .seam {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<!-- ==========================================================================
+     Symbol geometry, verbatim from the package master.
+     One stepped ribbon; the seam is a knocked-out hole via evenodd, so it
+     shows whatever ground the logo sits on rather than being painted white.
+     ========================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym" viewBox="0 0 112 112">
+      <path
+        fill-rule="evenodd"
+        d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z
+           M18,96.121 L15.879,94 L16.939,92.939 L94,15.879 L96.121,18 L95.061,19.061 Z"
+      />
+    </symbol>
+
+    <!-- Simplified: no seam. The package's own instruction for small sizes. -->
+    <symbol id="sym-plain" viewBox="0 0 112 112">
+      <path d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z" />
+    </symbol>
+  </defs>
+</svg>
+
+<header class="masthead wrap">
+  <p class="eyebrow">Logo package <span class="key">&middot;</span> Symbol colour</p>
+  <h1>Rebuilt on your package. One question left: the symbol.</h1>
+  <p class="lede">
+    The package settles everything I was guessing at, and I had three things
+    wrong. Everything below is now built from its own numbers &mdash; Comfortaa
+    Bold, saffron <code>#FF5A00</code>, the 44-unit module, the 3-unit seam. The
+    only open decision is what colour replaces carbon.
+  </p>
+
+  <dl class="fixes">
+    <div class="fix">
+      <dt>Typeface</dt>
+      <dd><s>Jost Medium</s> &rarr; <b>Comfortaa Bold 700</b>. Rounded geometric, not a Futura revival.</dd>
+    </div>
+    <div class="fix">
+      <dt>Saffron</dt>
+      <dd><s>#F26522</s> &rarr; <b>#FF5A00</b>. Purer and hotter &mdash; no red in it at all.</dd>
+    </div>
+    <div class="fix">
+      <dt>Symbol</dt>
+      <dd><s>Three separate squares</s> &rarr; <b>one stepped ribbon</b> with a diagonal seam cut through it.</dd>
+    </div>
+  </dl>
+</header>
+
+<!-- ============================== ANATOMY =============================== -->
+<section class="section wrap">
+  <p class="eyebrow">The symbol</p>
+  <h2>A single ribbon, split by its own construction line.</h2>
+  <p class="lede">
+    Three 44-unit modules offset by 34 &mdash; so they overlap rather than sit
+    apart, and read as one continuous stair. The seam is a 3-unit diagonal
+    knocked out of it, which means it shows the page through rather than being
+    painted white. That is why the logo drops onto any colour without a second
+    file.
+  </p>
+
+  <div class="anatomy">
+    <div class="cell">
+      <p class="cell__label">Symbol, with seam</p>
+      <div class="cell__stage">
+        <svg class="sym-lg"><use href="#sym"></use></svg>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Construction &mdash; 34-unit offset grid</p>
+      <div class="cell__stage">
+        <div class="construction"><svg><use href="#sym"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seam">
+    <div class="seam__cell">
+      <svg style="width: 96px; height: 96px"><use href="#sym"></use></svg>
+      <p class="seam__cap">96px &mdash; seam reads</p>
+    </div>
+    <div class="seam__cell">
+      <svg style="width: 40px; height: 40px"><use href="#sym"></use></svg>
+      <p class="seam__cap">40px &mdash; still holding</p>
+    </div>
+    <div class="seam__cell">
+      <svg style="width: 20px; height: 20px"><use href="#sym"></use></svg>
+      <p class="seam__cap">20px &mdash; seam is sub-pixel</p>
+    </div>
+    <div class="seam__cell">
+      <svg style="width: 20px; height: 20px"><use href="#sym-plain"></use></svg>
+      <p class="seam__cap">20px simplified &mdash; use this</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COLOURS =============================== -->
+<section class="section wrap">
+  <p class="eyebrow">Colour</p>
+  <h2>Six replacements for carbon.</h2>
+  <p class="lede">
+    Each shown on the package's warm white and on a warm dark ground, because a
+    colour that works on one rarely survives the other unchanged. Both values
+    are listed. Contrast figures are against warm white.
+  </p>
+
+  <div class="options">
+    <div class="option" style="--mark: #ff5a00; --mark-light: #ff5a00; --mark-dark: #ff5a00">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">01</p>
+          <p class="option__name">Monochrome</p>
+          <p class="option__hex">#FF5A00 &middot; both grounds &middot; 3.0:1</p>
+          <p class="option__why">
+            Symbol and word the same saffron. The most confident option and the
+            cheapest to run &mdash; one colour, one file. The stair stops being a
+            separate object and becomes the first letter.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+
+    <div class="option" style="--mark: #c24400; --mark-light: #c24400; --mark-dark: #ff9d5c">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">02</p>
+          <p class="option__name">Tonal &mdash; deep saffron</p>
+          <p class="option__hex">#C24400 on white &middot; #FF9D5C on dark &middot; 4.9:1</p>
+          <p class="option__why">
+            The same hue dropped in value. The stair anchors, the word stays hot,
+            and no second colour enters the system. Does everything carbon was
+            doing without the cold.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+
+    <div class="option" style="--mark: #2e2a26; --mark-light: #2e2a26; --mark-dark: #efeae3">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">03</p>
+          <p class="option__name">Warm graphite</p>
+          <p class="option__hex">#2E2A26 on white &middot; #EFEAE3 on dark &middot; 13.6:1</p>
+          <p class="option__why">
+            Carbon with the black taken out. Holds the same weight against the
+            saffron but shares its warmth, so it stops cutting a cold hole in
+            the lockup. The most conservative change from what you have.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+
+    <div class="option" style="--mark: #0d4a55; --mark-light: #0d4a55; --mark-dark: #4fbccf">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">04</p>
+          <p class="option__name">Petrol</p>
+          <p class="option__hex">#0D4A55 on white &middot; #4FBCCF on dark &middot; 9.7:1</p>
+          <p class="option__why">
+            Saffron's natural counterweight, taken deep enough to read as
+            industrial rather than as the teal-and-orange film look. Gives you a
+            second real colour to build diagrams, plots, and figures from.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+
+    <div class="option" style="--mark: #46586b; --mark-light: #46586b; --mark-dark: #9db0c4">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">05</p>
+          <p class="option__name">Slate</p>
+          <p class="option__hex">#46586B on white &middot; #9DB0C4 on dark &middot; 7.2:1</p>
+          <p class="option__why">
+            The quiet one. Steps back and lets the word lead entirely, which
+            helps when the logo sits above dense technical content. The risk is
+            that quiet becomes forgettable.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+
+    <div class="option" style="--mark: #38412a; --mark-light: #38412a; --mark-dark: #a9ba84">
+      <div class="option__meta">
+        <span class="chip"></span>
+        <div>
+          <p class="option__letter">06</p>
+          <p class="option__name">Deep moss</p>
+          <p class="option__hex">#38412A on white &middot; #A9BA84 on dark &middot; 10.3:1</p>
+          <p class="option__why">
+            The site-and-machinery pairing &mdash; hi-vis orange against olive
+            plant. Earthier and less corporate than slate, and it suits a lab
+            that works in mines and tunnels. The least safe choice here.
+          </p>
+        </div>
+      </div>
+      <div class="option__tests">
+        <div class="test test--light"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+        <div class="test test--dark"><span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== WEIGHT ================================ -->
+<section class="section wrap" style="--rec-mark: #c24400">
+  <p class="eyebrow">Weight</p>
+  <h2>On bolder: you are already there, and there is no more.</h2>
+  <p class="lede">
+    The package sets the wordmark in Comfortaa <strong>Bold 700</strong>, which
+    is the heaviest weight the family has. Your earlier raster was lighter, so
+    the package already answered this. Here is the ladder for confirmation
+    &mdash; 700 is both where you are and the ceiling.
+  </p>
+
+  <div class="weights">
+    <div class="weight" style="--wt: 500">
+      <p class="weight__label"><b>Medium</b>500</p>
+      <span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span>
+    </div>
+    <div class="weight" style="--wt: 600">
+      <p class="weight__label"><b>Semibold</b>600</p>
+      <span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span>
+    </div>
+    <div class="weight" style="--wt: 700">
+      <p class="weight__label"><b>Bold</b>700 &mdash; package spec, family maximum</p>
+      <span class="lockup"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span>
+    </div>
+  </div>
+
+  <div class="sizes">
+    <div class="size">
+      <span class="lockup" style="--size: 2.2rem"><svg><use href="#sym"></use></svg><span>buildmachineslab</span></span>
+      <span class="size__cap">Large &middot; with seam</span>
+    </div>
+    <div class="size">
+      <span class="lockup" style="--size: 1.15rem"><svg><use href="#sym-plain"></use></svg><span>buildmachineslab</span></span>
+      <span class="size__cap">Nav &middot; simplified</span>
+    </div>
+    <div class="size">
+      <span class="lockup" style="--size: 0.8rem"><svg><use href="#sym-plain"></use></svg><span>buildmachineslab</span></span>
+      <span class="size__cap">Fine print &middot; simplified</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTRAST =============================== -->
+<section class="section wrap">
+  <p class="eyebrow">One thing to know</p>
+  <h2>#FF5A00 is a logo colour, not a text colour.</h2>
+
+  <div class="note">
+    <div>
+      <p>
+        Saffron measures about <strong>3.0:1</strong> against warm white. That is
+        fine for a logo &mdash; logos are exempt from contrast rules, and it
+        clears the 3:1 bar for large text anyway. It is <em>not</em> fine for nav
+        links, buttons, labels, or anything at body size, where the threshold is
+        4.5:1. Used there it looks washed out to everyone and is genuinely
+        unreadable to some.
+      </p>
+      <p>
+        So the system carries two values, which is normal and costs nothing:
+        saffron owns the logo, a deepened version owns everything interactive.
+        The site is already wired this way.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>The split</h3>
+      <ul>
+        <li><b>Logo</b><span><code>#FF5A00</code> &mdash; wordmark, at size, nowhere else</span></li>
+        <li><b>UI</b><span><code>#C2570C</code> &mdash; links, buttons, small labels. 4.4:1</span></li>
+        <li><b>Dark UI</b><span><code>#FF9933</code> &mdash; the same role on the dark ground</span></li>
+        <li><b>Text</b><span><code>#241E19</code> &mdash; warm dark. Nothing on the site is black</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== RECOMMENDATION ============================ -->
+<section class="section wrap">
+  <p class="eyebrow">Recommendation</p>
+  <h2>02 Tonal. With 04 Petrol as the one to fight for.</h2>
+
+  <div class="note">
+    <div>
+      <p>
+        <strong>02 Tonal (#C24400).</strong> It is the smallest possible change
+        that removes the black, and it makes the logo look designed rather than
+        assembled: one hue, two values, the stair anchoring the bottom-left and
+        the word running hot out of it. It is also the only option that needs no
+        further decisions &mdash; every future use is a value of the same colour.
+      </p>
+      <p>
+        <strong>04 Petrol.</strong> Take this if you want the identity to grow
+        past a logo. A second real colour is what lets you build plots, status
+        labels, diagrams, and figures that all look like they came from the same
+        lab. Monochrome identities are elegant, and then about a year in they
+        are restrictive.
+      </p>
+      <p>
+        <strong>01 Monochrome</strong> is genuinely good and the safest fallback.
+        Third only because at nav size the stair and the word merge into a single
+        orange shape, and the stair is worth keeping legible.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Live on the site now</h3>
+      <ul>
+        <li><b>Type</b><span>Comfortaa Bold 700, self-hosted</span></li>
+        <li><b>Word</b><span><code>#FF5A00</code>, locked</span></li>
+        <li><b>Symbol</b><span><code>#C24400</code> &mdash; option 02, provisional</span></li>
+        <li><b>Seam</b><span>Off at nav and footer size, per your package's own guidance</span></li>
+        <li><b>Need</b><span>A number, 01&ndash;06. Everything else is settled</span></li>
+      </ul>
+    </div>
+  </div>
+</section>

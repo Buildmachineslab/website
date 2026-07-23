@@ -1,0 +1,301 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, collaborate } from '../data/site';
+
+/**
+ * Static site, so submission goes to an external endpoint (Formspree by
+ * default — host-agnostic, works the same on Vercel, Netlify or Hostinger).
+ *
+ * With no endpoint configured the form renders disabled with an explicit
+ * notice rather than silently accepting submissions into nowhere. Losing a
+ * collaboration enquiry without knowing is the worst possible failure here.
+ */
+const endpoint = site.formEndpoint;
+const isLive = endpoint.length > 0;
+
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
+  {
+    name: 'affiliation',
+    label: 'Affiliation',
+    type: 'text',
+    required: false,
+    autocomplete: 'organization',
+    hint: 'University, lab, company, or independent',
+  },
+  { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
+  {
+    name: 'research-area',
+    label: 'Research area',
+    type: 'text',
+    required: false,
+    hint: 'e.g. multi-agent planning, field robotics, imitation learning',
+  },
+];
+---
+
+<Base
+  title="Propose a Collaboration"
+  description="Have a difficult robotics environment, specialized task, dataset, or benchmark that should be made open and reproducible? Tell us what you are working on."
+>
+  <div class="wrap page">
+    <div class="text-col">
+    <h1 class="h2">{collaborate.heading}</h1>
+
+    <p class="body-2 page__lede">{collaborate.formLede}</p>
+
+    <div class="page__areas">
+      <p class="sect-label page__areasHead">Areas we work in</p>
+      <ul>
+        {collaborate.areas.map((area) => <li class="page__area">{area}</li>)}
+      </ul>
+    </div>
+
+    {
+      !isLive && (
+        <div class="notice">
+          <p class="mono notice__label">Form endpoint not configured</p>
+          <p class="small notice__body">
+            Add a Formspree endpoint to <code>formEndpoint</code> in
+            <code>src/data/site.ts</code> to enable submissions. The form below
+            is disabled until then, so nothing is lost silently.
+          </p>
+        </div>
+      )
+    }
+
+    <form
+      class="form"
+      method="POST"
+      action={isLive ? endpoint : undefined}
+      aria-describedby={!isLive ? 'form-disabled' : undefined}
+    >
+      <!-- Formspree conveniences: subject line and post-submit redirect. -->
+      <input type="hidden" name="_subject" value="BuildMachinesLab — collaboration proposal" />
+      <input type="hidden" name="_next" value={`${site.url}/collaborate/thanks`} />
+
+      <!-- Honeypot. Real people never fill this; bots usually do. -->
+      <div class="hp" aria-hidden="true">
+        <label for="_gotcha">Leave this field empty</label>
+        <input id="_gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+
+      {
+        fields.map((field) => (
+          <div class="field-row">
+            <label class="mono label" for={field.name}>
+              {field.label}
+              {field.required && <span class="label__req" aria-hidden="true">*</span>}
+            </label>
+            <input
+              class="input"
+              id={field.name}
+              name={field.name}
+              type={field.type}
+              required={field.required}
+              autocomplete={field.autocomplete}
+              disabled={!isLive}
+            />
+            {field.hint && <p class="hint">{field.hint}</p>}
+          </div>
+        ))
+      }
+
+      <div class="field-row">
+        <label class="mono label" for="problem">
+          Problem, environment, or task
+          <span class="label__req" aria-hidden="true">*</span>
+        </label>
+        <textarea class="input textarea" id="problem" name="problem" rows="5" required disabled={!isLive}
+        ></textarea>
+        <p class="hint">
+          What makes it difficult to access, study, or reproduce today?
+        </p>
+      </div>
+
+      <div class="field-row">
+        <label class="mono label" for="collaboration">Proposed form of collaboration</label>
+        <textarea
+          class="input textarea"
+          id="collaboration"
+          name="collaboration"
+          rows="4"
+          disabled={!isLive}></textarea>
+        <p class="hint">
+          Joint dataset, environment release, benchmark, hardware trials,
+          reproducibility study, or something else.
+        </p>
+      </div>
+
+      <div class="field-row">
+        <label class="mono label" for="link">Relevant paper, repository, or project link</label>
+        <input class="input" id="link" name="link" type="url" placeholder="https://" disabled={!isLive} />
+      </div>
+
+      <div class="form__submit">
+        <button class="btn" type="submit" disabled={!isLive}>Send proposal</button>
+        {
+          !isLive && (
+            <p id="form-disabled" class="hint form__disabledNote">
+              Submissions are disabled until an endpoint is configured.
+            </p>
+          )
+        }
+        {
+          isLive && site.email && (
+            <p class="hint">
+              Prefer email? Write to{' '}
+              <a class="link" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+              .
+            </p>
+          )
+        }
+      </div>
+    </form>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .page__lede {
+    margin-top: 1rem;
+    max-width: 62ch;
+  }
+
+  .page__areas {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .page__areasHead {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .page__area {
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9063rem;
+    color: var(--ink-2);
+  }
+
+  /* ---- notice ---- */
+
+  .notice {
+    border: 1px dashed var(--rule-2);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .notice__label {
+    color: var(--ink-2);
+    margin-bottom: 0.5rem;
+  }
+
+  .notice__body {
+    color: var(--ink-2);
+  }
+
+  .notice__body code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--sunken);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+
+  /* ---- form ---- */
+
+  .form {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .field-row {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .label {
+    color: var(--ink-2);
+    font-size: 0.6875rem;
+  }
+
+  .label__req {
+    color: var(--ink-3);
+    margin-left: 0.25rem;
+  }
+
+  .input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9688rem;
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .input::placeholder {
+    color: var(--ink-3);
+  }
+
+  .input:hover:not(:disabled) {
+    border-color: var(--ink-3);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  .input:disabled {
+    background: var(--sunken);
+    color: var(--ink-3);
+    cursor: not-allowed;
+  }
+
+  .textarea {
+    resize: vertical;
+    min-height: 6rem;
+    line-height: 1.55;
+    font-family: inherit;
+  }
+
+  .hint {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+
+  .form__submit {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .form__submit .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Honeypot: removed from the visual and accessibility trees, still submitted. */
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

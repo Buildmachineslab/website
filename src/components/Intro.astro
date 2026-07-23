@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+
+// The whole opening: the tagline, full container width — two lines, no column.
+// The h1 carries the name for the document outline only.
+---
+
+<section class="intro">
+  <div class="wrap">
+    <h1 class="visually-hidden">{site.name}</h1>
+    <p class="lede intro__text">{site.tagline}</p>
+    {site.publications && <p class="intro__pubs">{site.publications}</p>}
+  </div>
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem) var(--section-y);
+  }
+
+  /* No measure cap. The tagline is one sentence, not a paragraph, so it sets
+     to the full container — flush with the project rows below, which is the
+     only alignment on the page. User-directed 2026-07-23: a 58ch cap left the
+     right half of the page empty and read as unfinished. */
+  .intro__text {
+    color: var(--ink);
+  }
+
+  /* The venue line sits in the mono metadata voice, not the prose voice — it
+     is a record, not a claim about ourselves. Quiet on purpose: the weight
+     comes from the venues being named exactly, not from the type size. */
+  .intro__pubs {
+    margin-top: 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-3);
+  }
+</style>

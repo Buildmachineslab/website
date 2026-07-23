@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect width="1600" height="1000" fill="#FAFAF7"/>
+<style>
+.h1{font:700 58px Inter, sans-serif;fill:#111} .h2{font:600 30px Inter,sans-serif;fill:#111} .body{font:400 22px Inter,sans-serif;fill:#333} .small{font:400 18px Inter,sans-serif;fill:#555} .mono{font:500 19px monospace;fill:#333} .guide{stroke:#C8C8C3;stroke-width:1;fill:none} .dim{stroke:#777;stroke-width:1.5;fill:none;marker-start:url(#a);marker-end:url(#a)}
+</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,0 L8,8 Z" fill="#777"/></marker></defs>
+<text x="90" y="100" class="h1">BuildMachinesLab - logo construction</text>
+<text x="90" y="145" class="body">Clean vector reconstruction of the selected black-mark / saffron-wordmark direction.</text>
+<g transform="translate(130 250) scale(3.2)">
+<g id="bml-symbol">
+  <path fill="#111111" fill-rule="evenodd" d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z M18,96.121 L15.879,94 L16.939,92.939 L94,15.879 L96.121,18 L95.061,19.061 Z"/>
+</g></g>
+<!-- grid -->
+<g transform="translate(130 250) scale(3.2)" opacity="0.8">
+  <path d="M0 -12V124 M34 -12V124 M68 -12V124 M112 -12V124 M-12 0H124 M-12 34H124 M-12 68H124 M-12 112H124" class="guide" vector-effect="non-scaling-stroke"/>
+</g>
+<text x="600" y="270" class="h2">Symbol logic</text>
+<text x="600" y="320" class="body">Three equal square modules advance on a diagonal.</text>
+<text x="600" y="360" class="body">A single white seam creates motion, assembly and continuity.</text>
+<text x="600" y="420" class="mono">square side = 44 units</text>
+<text x="600" y="456" class="mono">diagonal step = 34 units</text>
+<text x="600" y="492" class="mono">seam width = 3 units</text>
+<text x="600" y="550" class="h2">Primary colours</text>
+<rect x="600" y="585" width="110" height="110" fill="#FF5A00"/><text x="730" y="625" class="body">Saffron</text><text x="730" y="660" class="mono">#FF5A00</text>
+<rect x="600" y="725" width="110" height="110" fill="#111111"/><text x="730" y="765" class="body">Carbon</text><text x="730" y="800" class="mono">#111111</text>
+<text x="1000" y="550" class="h2">Clear space</text>
+<g transform="translate(1080 635)">
+<g id="bml-symbol">
+  <path fill="#111111" fill-rule="evenodd" d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z M18,96.121 L15.879,94 L16.939,92.939 L94,15.879 L96.121,18 L95.061,19.061 Z"/>
+</g></g>
+<rect x="1036" y="591" width="200" height="200" class="guide" stroke-dasharray="8 8"/>
+<text x="1000" y="845" class="small">Minimum clear space: one square module on all sides.</text>
+<text x="90" y="935" class="small">Use the outlined master for production. Do not redraw, rotate, add effects, or change the relationship between mark and wordmark.</text>
+</svg>

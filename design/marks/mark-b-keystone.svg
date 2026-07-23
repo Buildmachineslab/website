@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- BuildMachinesLab mark B "Keystone": a load-bearing arch with the keystone
+       cut out of it. Every stone is held up by the ones beside it, and none of
+       it stands until the keystone goes in. The evenodd fill makes the keystone
+       a true hole, so it survives single-colour printing on any ground. -->
+  <style>
+    .f { fill: #c2570c; }
+    @media (prefers-color-scheme: dark) { .f { fill: #ff9933; } }
+  </style>
+  <path class="f" fill-rule="evenodd"
+    d="M2 30V20A14 14 0 0 1 30 20V30H24V20A8 8 0 0 0 8 20V30Z
+       M13 6.633A13.7 13.7 0 0 1 19 6.633L18.1 11.97A8.3 8.3 0 0 0 13.9 11.97Z" />
+</svg>

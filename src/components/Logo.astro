@@ -1,0 +1,41 @@
+---
+/**
+ * The logo, traced directly from the supplied artwork.
+ *
+ * The logo package that came with the artwork is a reconstruction — its own
+ * README says so — and it gets both the typeface and the symbol shape wrong.
+ * So nothing here is rebuilt from fonts or geometry: `public/logo.svg` is the
+ * artwork itself, vectorised. Regenerate with `node design/trace-logo.mjs`.
+ *
+ * Consequences worth knowing:
+ *   - there is no logo webfont to load; the wordmark is outlines
+ *   - the lockup cannot be re-typeset, which is what a logo is
+ */
+
+interface Props {
+  /** Rendered height. Width follows from the artwork's aspect ratio. */
+  height?: string;
+  class?: string;
+}
+
+const { height = '1.25rem', class: className = '' } = Astro.props;
+---
+
+<span
+  class={`logo ${className}`}
+  style={`--logo-h: ${height};`}
+  role="img"
+  aria-label="BuildMachinesLab"></span>
+
+<style>
+  .logo {
+    display: block;
+    height: var(--logo-h);
+    /* Straight from the traced viewBox. */
+    aspect-ratio: 1000 / 80.2;
+    background-image: var(--logo-src);
+    background-size: contain;
+    background-position: left center;
+    background-repeat: no-repeat;
+  }
+</style>

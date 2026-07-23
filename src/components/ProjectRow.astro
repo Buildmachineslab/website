@@ -1,0 +1,148 @@
+---
+import type { Project } from '../data/projects';
+import { projectLinks } from '../lib/links';
+
+/**
+ * One project as a horizontal row: fixed-width thumbnail left, text right.
+ *
+ * The row's height is set by the thumbnail, and the text column is far
+ * shorter than that — which is why a real 2–3 sentence description costs
+ * no extra page height here. That is the whole point of this layout.
+ */
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const links = projectLinks(project.links);
+---
+
+<article class="row">
+  <a class="row__thumbLink" href={`/projects/${project.slug}`} tabindex="-1" aria-hidden="true">
+    {
+      project.media?.type === 'image' && (
+        <img
+          class="thumb"
+          src={project.media.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={`object-fit: ${project.media.thumbFit ?? 'cover'}`}
+        />
+      )
+    }
+    {
+      project.media?.type === 'video' && (
+        <video
+          class="thumb"
+          src={project.media.src}
+          poster={project.media.poster}
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          style={`object-fit: ${project.media.thumbFit ?? 'cover'}`}
+        />
+      )
+    }
+  </a>
+
+  <div class="row__body">
+    <h3 class="row__title">
+      <a class="row__titleLink" href={`/projects/${project.slug}`}>{project.title}</a>
+    </h3>
+
+    {/* The long description replaces the one-line summary as soon as it is
+        written from the paper; until then the summary carries the row. */}
+    <p class="row__text">{project.description ?? project.summary}</p>
+
+    <p class="row__status">{project.statusLine}</p>
+
+    {
+      links.length > 0 && (
+        <p class="row__links">
+          {links.map((link, i) => (
+            <>
+              {i > 0 && <span class="row__sep" aria-hidden="true">·</span>}
+              <a class="link" href={link.href} rel="noopener">
+                {link.label}
+              </a>
+            </>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 315px minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    padding-block: 1.15rem;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--rule);
+  }
+
+  .row__thumbLink {
+    display: block;
+  }
+
+  .row__title {
+    font-size: 1.0625rem;
+    font-weight: 520;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    /* Overrides the global heading `text-wrap: balance`, which splits a title
+       into two even lines rather than filling the first one. */
+    text-wrap: normal;
+  }
+
+  .row__titleLink {
+    text-decoration: none;
+  }
+
+  .row__titleLink:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .row__text {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .row__status {
+    margin-top: 0.55rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+
+  .row__links {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .row__sep {
+    color: var(--ink-3);
+    margin-inline: 0.4rem;
+  }
+
+  @media (max-width: 700px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+</style>

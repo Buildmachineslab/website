@@ -1,0 +1,112 @@
+---
+import { members } from '../data/team';
+
+/**
+ * Three across, matching the work grid: name, then whatever is confirmed,
+ * then links. No photographs until a coordinated portrait set exists; no
+ * intro paragraph (the tagline already states what the lab is).
+ */
+
+// Build-time nudge: an unfinished team section is easy to forget and expensive
+// to ship. This prints once per build until the data is filled in.
+const unfilled = members.filter((m) => !m.name).length;
+if (unfilled > 0) {
+  console.warn(
+    `\n[BuildMachinesLab] ${unfilled} of ${members.length} team profiles are still empty.` +
+      `\n  Fill in src/data/team.ts before deploying.\n`
+  );
+}
+
+const linkLabels: Record<string, string> = {
+  scholar: 'Scholar',
+  github: 'GitHub',
+  website: 'Website',
+  linkedin: 'LinkedIn',
+  email: 'Email',
+};
+---
+
+<section class="team" id="team">
+  <div class="wrap">
+    <p class="sect-label">Team</p>
+
+    <ul class="team__grid">
+      {
+        members.map((m) => {
+          const links = Object.entries(m.links)
+            .filter(([, value]) => Boolean(value))
+            .map(([key, value]) => ({
+              label: linkLabels[key] ?? key,
+              href: key === 'email' ? `mailto:${value}` : (value as string),
+            }));
+
+          return (
+            <li class="team__item">
+              {m.name ? <p class="team__name">{m.name}</p> : <p class="todo">Name pending</p>}
+
+              {m.affiliation && <p class="team__detail">{m.affiliation}</p>}
+              {m.contribution && <p class="team__detail">{m.contribution}</p>}
+
+              {links.length > 0 && (
+                <p class="team__links">
+                  {links.map((link, i) => (
+                    <>
+                      {i > 0 && <span class="team__sep" aria-hidden="true">·</span>}
+                      <a class="link" href={link.href} rel="noopener">
+                        {link.label}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--section-y);
+  }
+
+  .team__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .team__name {
+    font-size: 0.9375rem;
+    font-weight: 520;
+    letter-spacing: -0.014em;
+  }
+
+  .team__detail {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+    margin-top: 0.15rem;
+  }
+
+  .team__links {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+  }
+
+  .team__sep {
+    color: var(--ink-3);
+    margin-inline: 0.4rem;
+  }
+
+  @media (max-width: 820px) {
+    .team__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

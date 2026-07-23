@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Formspree redirects here after a successful submission (`_next` field).
+---
+
+<Base title="Proposal received" description="Your collaboration proposal has been received.">
+  <div class="wrap done">
+    <div class="text-col">
+      <h1 class="h2">Your proposal has reached us.</h1>
+
+      <p class="body-2 done__body">We will be in touch.</p>
+
+      <p class="small done__back"><a class="link" href="/">← Back to the work</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .done {
+    padding-block: clamp(5rem, 14vw, 10rem);
+  }
+
+  .done__body {
+    margin-top: 1rem;
+  }
+
+  .done__back {
+    margin-top: 2.5rem;
+  }
+</style>

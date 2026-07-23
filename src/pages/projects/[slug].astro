@@ -1,0 +1,207 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, type Project } from '../../data/projects';
+import { projectLinks } from '../../lib/links';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      // Wraps around, so every project page offers a way onward.
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+
+const { project, next } = Astro.props;
+const links = projectLinks(project.links);
+const facts = project.facts.filter((fact) => fact.value);
+
+// Null sections render nothing at all rather than filler.
+const sections = [
+  { label: 'The problem', body: project.problem },
+  { label: 'What we built', body: project.built },
+  { label: 'Why it matters', body: project.matters },
+].filter((s) => s.body);
+---
+
+<Base
+  title={project.title}
+  description={project.summary}
+  path={`/projects/${project.slug}`}
+>
+  <article class="proj">
+    <header class="wrap proj__head">
+      <div class="proj__headText">
+      <p class="small"><a class="link" href="/#work">← All work</a></p>
+
+      <p class="sect-label proj__kind">{project.kind}</p>
+
+      <h1 class="proj__title">{project.title}</h1>
+
+      <p class="body-2 proj__summary">{project.summary}</p>
+
+      <p class="small proj__status">{project.statusLine}</p>
+
+      {
+        links.length > 0 && (
+          <p class="small proj__links">
+            {links.map((link, i) => (
+              <>
+                {i > 0 && <span class="proj__sep" aria-hidden="true">·</span>}
+                <a class="link" href={link.href} rel="noopener">
+                  {link.label}
+                </a>
+              </>
+            ))}
+          </p>
+        )
+      }
+      </div>
+
+      {
+        project.media && (
+          <figure class="figure proj__figure">
+            {project.media.type === 'image' && (
+              <img src={project.media.src} alt={project.media.alt} decoding="async" />
+            )}
+            {project.media.type === 'video' && (
+              <video
+                src={project.media.src}
+                poster={project.media.poster}
+                muted
+                loop
+                playsinline
+                autoplay
+                aria-label={project.media.alt}
+              />
+            )}
+            {project.media.caption && (
+              <figcaption class="figcaption">{project.media.caption}</figcaption>
+            )}
+          </figure>
+        )
+      }
+    </header>
+
+    {
+      (sections.length > 0 || facts.length > 0) && (
+        <div class="wrap proj__body"><div class="text-col">
+          {sections.map((section) => (
+            <section class="proj__prose">
+              <h2 class="sect-label proj__proseLabel">{section.label}</h2>
+              <p class="body-2">{section.body}</p>
+            </section>
+          ))}
+
+          {facts.length > 0 && (
+            <section class="proj__spec">
+              <h2 class="sect-label proj__proseLabel">Specification</h2>
+              <div class="facts">
+                {facts.map((fact) => (
+                  <div class="facts__row">
+                    <span class="facts__key">{fact.label}</span>
+                    <span class="facts__val">{fact.value}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div></div>
+      )
+    }
+
+    {
+      project.figures.length > 0 && (
+        <div class="wrap"><div class="proj__figures">
+          {project.figures.map((figure) => (
+            <figure class="figure">
+              <img src={figure.src} alt={figure.alt} loading="lazy" decoding="async" />
+              {figure.caption && <figcaption class="figcaption">{figure.caption}</figcaption>}
+            </figure>
+          ))}
+        </div></div>
+      )
+    }
+
+    <nav class="wrap proj__onward" aria-label="More work">
+      <p class="small">
+        Next: <a class="link" href={`/projects/${next.slug}`}>{next.title}</a>
+      </p>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .proj__head {
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    gap: 1rem 2.25rem;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .proj__head {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .proj__kind {
+    margin-top: 1.25rem;
+  }
+
+  .proj__title {
+    margin-top: 0.9rem;
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.022em;
+  }
+
+  .proj__summary {
+    margin-top: 0.6rem;
+  }
+
+  .proj__status {
+    margin-top: 1rem;
+    color: var(--ink-2);
+  }
+
+  .proj__links {
+    margin-top: 0.25rem;
+  }
+
+  .proj__sep {
+    color: var(--ink-3);
+    margin-inline: 0.5rem;
+  }
+
+  .proj__body {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem) 0;
+  }
+
+  .proj__prose + .proj__prose,
+  .proj__spec {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .proj__proseLabel {
+    margin-bottom: 0.75rem;
+  }
+
+  .proj__figures {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .proj__onward {
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+</style>

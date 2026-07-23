@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="280" viewBox="0 0 1700 280" role="img" aria-label="BuildMachinesLab logo">
+
+<g transform="translate(48 84)">
+<g id="bml-symbol">
+  <path fill="#111111" fill-rule="evenodd" d="M112,0 H68 V34 H34 V68 H0 V112 H44 V78 H78 V44 H112 Z M18,96.121 L15.879,94 L16.939,92.939 L94,15.879 L96.121,18 L95.061,19.061 Z"/>
+</g></g>
+<text id="wordmark" x="205" y="196" fill="#FF5A00" font-family="Comfortaa" font-size="150" font-weight="700" letter-spacing="-5">buildmachineslab</text>
+</svg>

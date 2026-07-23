@@ -1,0 +1,1331 @@
+<title>BuildMachinesLab — Identity Study</title>
+
+<style>
+  /* ==========================================================================
+     Identity study, second round.
+
+     Direction from the client, applied literally:
+       - the mark comes from the MISSION (building infrastructure for robot
+         learning), not from the current projects;
+       - no squares, no boxes;
+       - the wordmark is set in saffron;
+       - nothing is black.
+
+     So the three marks are structural and mechanical: a span, an arch, a coil.
+     The vocabulary is engineering — the things you build so that other people
+     can carry load, cross, and repeat.
+     ========================================================================== */
+
+  @font-face {
+    font-family: 'Inter Var';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: block;
+    src: url(data:font/woff2;base64,__INTER__) format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(data:font/woff2;base64,__MONO__) format('woff2');
+  }
+
+  :root {
+    --paper: #fcfbf9;
+    --surface: #ffffff;
+    --sunken: #f4f2ed;
+    --ink: #241e19;
+    --ink-2: #5c544c;
+    --ink-3: #8e857a;
+    --rule: #e7e2d9;
+    --rule-2: #d0c9bc;
+    --accent: #c2570c;
+
+    --mark-accent: var(--accent);
+
+    --sans: 'Inter Var', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'Plex Mono', ui-monospace, monospace;
+
+    --wrap: 1080px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #100e0c;
+      --surface: #17140f;
+      --sunken: #1c1813;
+      --ink: #f2eee7;
+      --ink-2: #ada498;
+      --ink-3: #7a7268;
+      --rule: #292420;
+      --rule-2: #3d3630;
+      --accent: #ff9933;
+      color-scheme: dark;
+    }
+  }
+
+  /* The viewer's explicit toggle must win over the OS preference both ways. */
+  :root[data-theme='dark'] {
+    --paper: #100e0c;
+    --surface: #17140f;
+    --sunken: #1c1813;
+    --ink: #f2eee7;
+    --ink-2: #ada498;
+    --ink-3: #7a7268;
+    --rule: #292420;
+    --rule-2: #3d3630;
+    --accent: #ff9933;
+    color-scheme: dark;
+  }
+
+  :root[data-theme='light'] {
+    --paper: #fcfbf9;
+    --surface: #ffffff;
+    --sunken: #f4f2ed;
+    --ink: #241e19;
+    --ink-2: #5c544c;
+    --ink-3: #8e857a;
+    --rule: #e7e2d9;
+    --rule-2: #d0c9bc;
+    --accent: #c2570c;
+    color-scheme: light;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: var(--rule-2);
+  }
+
+  .key {
+    color: var(--accent);
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .masthead h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+    margin-top: 1.75rem;
+  }
+
+  .masthead .lede {
+    margin-top: 1.5rem;
+    max-width: 58ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+  }
+
+  .criteria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .criteria li {
+    background: var(--paper);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .criteria dt {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .criteria dd {
+    margin: 0;
+    font-size: 0.9063rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* ---------- plates ---------- */
+
+  .plate {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .plate__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .plate__id {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .plate__letter {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .plate__name {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    letter-spacing: -0.028em;
+    line-height: 1.1;
+  }
+
+  .plate__concept {
+    font-size: 1.0625rem;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .plate__why {
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .plate__why + .plate__why {
+    margin-top: 1rem;
+  }
+
+  /* ---------- specimen ---------- */
+
+  .specimen {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .cell {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cell__label {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .cell__stage {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+  }
+
+  /* The mark is saffron by default — this is a saffron identity, not an
+     ink identity with a saffron detail. */
+  .mark-lg {
+    width: clamp(96px, 14vw, 140px);
+    height: clamp(96px, 14vw, 140px);
+    color: var(--accent);
+  }
+
+  .construction {
+    position: relative;
+    width: clamp(140px, 20vw, 190px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .construction::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 12.5% 12.5%;
+    border: 1px solid var(--rule-2);
+  }
+
+  .construction svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+  }
+
+  /* ---------- lockups ---------- */
+
+  .lockups {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 0.7fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-top: 0;
+  }
+
+  .lockup-h {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .lockup-h svg {
+    width: 27px;
+    height: 27px;
+    color: var(--accent);
+    flex: none;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+
+  .lockup-v {
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+  }
+
+  .lockup-v svg {
+    width: 44px;
+    height: 44px;
+    color: var(--accent);
+  }
+
+  .lockup-v .wordmark {
+    font-size: 1.05rem;
+  }
+
+  .avatar {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    border-radius: 15px;
+  }
+
+  .avatar svg {
+    width: 38px;
+    height: 38px;
+    color: var(--accent);
+  }
+
+  /* ---------- tests ---------- */
+
+  .tests {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-top: 0;
+  }
+
+  .sizes {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+
+  .size {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .size svg {
+    color: var(--accent);
+  }
+
+  .size span {
+    font-family: var(--mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  .s16 {
+    width: 16px;
+    height: 16px;
+  }
+  .s24 {
+    width: 24px;
+    height: 24px;
+  }
+  .s32 {
+    width: 32px;
+    height: 32px;
+  }
+
+  .invert {
+    background: var(--ink);
+    padding: 1.5rem;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+
+  .invert svg {
+    width: 27px;
+    height: 27px;
+    color: #ff9933;
+    flex: none;
+  }
+
+  .invert .wordmark {
+    color: #ff9933;
+  }
+
+  /* Single colour: saffron unavailable — embroidery, a stamp, a printed
+     figure in a paper. */
+  .flat {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flat svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .flat__ink {
+    color: var(--ink);
+  }
+
+  .flat__paper {
+    background: var(--ink);
+    padding: 0.5rem;
+    border-radius: 3px;
+    color: var(--paper);
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sunken);
+    border: 1px solid var(--rule);
+    border-radius: 7px 7px 0 0;
+    padding: 0.55rem 0.85rem;
+    max-width: 235px;
+  }
+
+  .tab svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex: none;
+  }
+
+  .tab span {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- geometry notes ---------- */
+
+  .geometry {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .geometry div {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1rem 2rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .geometry dt {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .geometry dd {
+    margin: 0;
+    font-size: 0.9063rem;
+    color: var(--ink-2);
+  }
+
+  /* ---------- side by side ---------- */
+
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .compare__cell {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid;
+    justify-items: center;
+    /* Pin to the top: otherwise the rows stretch to the tallest cell and the
+       mark with the shortest caption floats out of alignment. */
+    align-content: start;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .compare__row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.1rem;
+  }
+
+  .compare__name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .compare__note {
+    font-size: 0.8438rem;
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+
+  /* ---------- colour ---------- */
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .swatch {
+    background: var(--paper);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .swatch__chip {
+    height: 68px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 1rem;
+  }
+
+  .swatch__name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .swatch__hex {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-top: 0.3rem;
+  }
+
+  .swatch__note {
+    font-size: 0.8438rem;
+    color: var(--ink-3);
+    line-height: 1.45;
+    margin-top: 0.6rem;
+  }
+
+  /* ---------- recommendation ---------- */
+
+  .rec {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .rec__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: 2rem;
+    align-items: start;
+  }
+
+  .rec h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-top: 1.5rem;
+    max-width: 20ch;
+  }
+
+  .rec p {
+    color: var(--ink-2);
+  }
+
+  .rec p + p {
+    margin-top: 1rem;
+  }
+
+  .adopt {
+    background: var(--sunken);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+  }
+
+  .adopt h3 {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+  }
+
+  .adopt li {
+    display: grid;
+    grid-template-columns: 1.15rem 1fr;
+    gap: 0.7rem;
+    padding-block: 0.55rem;
+    font-size: 0.9063rem;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  .adopt li:first-of-type {
+    border-top: 0;
+  }
+
+  .adopt b {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    padding-top: 0.28rem;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.8em;
+    background: var(--sunken);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.08em 0.35em;
+    color: var(--ink);
+  }
+
+  .adopt code {
+    background: var(--paper);
+  }
+
+  @media (max-width: 900px) {
+    .criteria,
+    .swatches {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .plate__head,
+    .rec__grid {
+      grid-template-columns: 1fr;
+    }
+    .specimen,
+    .lockups,
+    .tests,
+    .compare {
+      grid-template-columns: 1fr;
+    }
+    .lockups,
+    .tests {
+      border-top: 1px solid var(--rule);
+      margin-top: 1px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .criteria,
+    .swatches {
+      grid-template-columns: 1fr;
+    }
+    .geometry div {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<!-- ==========================================================================
+     Marks. All three are engineering forms: things built so that load can be
+     carried, gaps crossed, and cycles repeated. Drawn on a 32-unit grid with a
+     2-unit stroke so the family shares one optical weight. No squares.
+     ========================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- A. SPAN -- a Warren truss. Triangulation is the grammar of built
+         infrastructure: the structure you put up so others can cross. -->
+    <symbol id="mark-a" viewBox="0 0 32 32">
+      <!-- Both chords run the full width. Stopping the top chord at the apexes
+           turns the mark into two mountains; parallel chords are what make it
+           read as a span. -->
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 10h28" />
+        <path d="M2 22h28" />
+        <path d="M2 22 9 10l7 12 7-12 7 12" />
+      </g>
+    </symbol>
+
+    <!-- B. KEYSTONE -- a load-bearing arch with the keystone cut out of it.
+         Evenodd fill makes the keystone a true hole, so it survives being
+         printed in a single colour on any ground. -->
+    <symbol id="mark-b" viewBox="0 0 32 32">
+      <path
+        fill="currentColor"
+        fill-rule="evenodd"
+        d="M2 30V20A14 14 0 0 1 30 20V30H24V20A8 8 0 0 0 8 20V30Z
+           M13 6.633A13.7 13.7 0 0 1 19 6.633L18.1 11.97A8.3 8.3 0 0 0 13.9 11.97Z"
+      />
+    </symbol>
+
+    <!-- C. FULCRUM -- a beam resting on a knife edge. Infrastructure is
+         leverage, and a balance is also the instrument you measure with.
+         The triangle is narrow and tall on purpose: a wide one reads as a
+         playground seesaw rather than a precision fulcrum. -->
+    <symbol id="mark-c" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16 11 22 25H10Z" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        d="M3 7.5 29 14.5"
+      />
+    </symbol>
+  </defs>
+</svg>
+
+<header class="masthead wrap">
+  <p class="eyebrow">Identity study <span class="key">&middot;</span> Round two</p>
+  <h1>Three marks, drawn from the mission.</h1>
+  <p class="lede">
+    The first round took its cues from the current projects, which was the wrong
+    brief. These come from what the lab is <em>for</em>: building the
+    infrastructure that robot learning runs on. So the vocabulary is
+    engineering &mdash; a span, an arch, a lever. Things you put up so that other
+    people can cross a gap, carry a load, and move something heavier than
+    themselves. No squares, no boxes, and the wordmark is saffron.
+  </p>
+
+  <ul class="criteria">
+    <li>
+      <dl>
+        <dt>Built, not branded</dt>
+        <dd>Every form here is a real structural or mechanical member, not a tech glyph.</dd>
+      </dl>
+    </li>
+    <li>
+      <dl>
+        <dt>Saffron first</dt>
+        <dd>The mark and the wordmark are both saffron. It is the identity, not an accent.</dd>
+      </dl>
+    </li>
+    <li>
+      <dl>
+        <dt>Survives 16px</dt>
+        <dd>A favicon is where a lab's mark is seen most. It has to hold there first.</dd>
+      </dl>
+    </li>
+    <li>
+      <dl>
+        <dt>Ages quietly</dt>
+        <dd>No gradient, no depth, no trend. Constructed geometry, drawn once.</dd>
+      </dl>
+    </li>
+  </ul>
+</header>
+
+<!-- =============================== PLATE A =============================== -->
+<section class="plate wrap">
+  <div class="plate__head">
+    <div>
+      <div class="plate__id">
+        <span class="plate__letter">A</span>
+        <h2 class="plate__name">Span</h2>
+      </div>
+      <p class="plate__concept">
+        A Warren truss &mdash; the triangulated span that lets something cross a
+        gap it could not cross alone.
+      </p>
+    </div>
+
+    <div>
+      <p class="plate__why">
+        Triangulation is the grammar of built infrastructure. It is how you make
+        a structure that carries a load far heavier than itself, out of members
+        far lighter than the load. That is exactly the argument for open research
+        infrastructure: the environments, datasets, and benchmarks are light
+        compared to the work they let other groups carry.
+      </p>
+      <p class="plate__why">
+        It is also the only one of the three that reads as something
+        <em>under construction</em> rather than finished &mdash; a scaffold, a
+        gantry, a bridge going up. For a lab whose releases are all still in
+        preparation, that is honest as well as apt.
+      </p>
+    </div>
+  </div>
+
+  <div class="specimen">
+    <div class="cell">
+      <p class="cell__label">Primary mark</p>
+      <div class="cell__stage">
+        <svg class="mark-lg"><use href="#mark-a"></use></svg>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Construction &mdash; 8 &times; 8 grid</p>
+      <div class="cell__stage">
+        <div class="construction"><svg><use href="#mark-a"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lockups">
+    <div class="cell">
+      <p class="cell__label">Horizontal lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-h">
+          <svg><use href="#mark-a"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Stacked lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-v">
+          <svg><use href="#mark-a"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Avatar</p>
+      <div class="cell__stage">
+        <div class="avatar"><svg><use href="#mark-a"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tests">
+    <div class="cell">
+      <p class="cell__label">Small sizes</p>
+      <div class="cell__stage">
+        <div class="sizes">
+          <div class="size"><svg class="s16"><use href="#mark-a"></use></svg><span>16</span></div>
+          <div class="size"><svg class="s24"><use href="#mark-a"></use></svg><span>24</span></div>
+          <div class="size"><svg class="s32"><use href="#mark-a"></use></svg><span>32</span></div>
+        </div>
+      </div>
+      <div class="tab">
+        <svg><use href="#mark-a"></use></svg>
+        <span>BuildMachinesLab &mdash; Making hard&hellip;</span>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Inverted</p>
+      <div class="cell__stage">
+        <div class="invert">
+          <svg><use href="#mark-a"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Single colour</p>
+      <div class="cell__stage">
+        <div class="flat">
+          <svg class="flat__ink"><use href="#mark-a"></use></svg>
+          <svg class="flat__paper"><use href="#mark-a"></use></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dl class="geometry">
+    <div><dt>Grid</dt><dd>32 &times; 32 units, 2-unit stroke, round joins</dd></div>
+    <div><dt>Chords</dt><dd>Parallel, full width, 12 units apart</dd></div>
+    <div><dt>Web</dt><dd>Four panels; nodes at 9 and 23 on the top chord</dd></div>
+    <div><dt>Risk</dt><dd>Wide and low, so it fills a square avatar less confidently than the other two</dd></div>
+  </dl>
+</section>
+
+<!-- =============================== PLATE B =============================== -->
+<section class="plate wrap">
+  <div class="plate__head">
+    <div>
+      <div class="plate__id">
+        <span class="plate__letter">B</span>
+        <h2 class="plate__name">Keystone</h2>
+      </div>
+      <p class="plate__concept">
+        A load-bearing arch with the keystone cut out of it &mdash; the single
+        piece that makes the whole structure stand.
+      </p>
+    </div>
+
+    <div>
+      <p class="plate__why">
+        An arch is the oldest piece of infrastructure there is, and it works on a
+        principle worth borrowing: every stone is held up by the ones beside it,
+        and none of it stands until the keystone goes in. That is what shared
+        research infrastructure does &mdash; it is the piece that lets everything
+        already built by other people hold together.
+      </p>
+      <p class="plate__why">
+        Cutting the keystone out rather than colouring it is the decision that
+        makes this mark. The gap is the most legible part of the silhouette, it
+        survives single-colour printing on any ground, and it leaves the mark
+        visibly waiting for the piece that completes it.
+      </p>
+    </div>
+  </div>
+
+  <div class="specimen">
+    <div class="cell">
+      <p class="cell__label">Primary mark</p>
+      <div class="cell__stage">
+        <svg class="mark-lg"><use href="#mark-b"></use></svg>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Construction &mdash; 8 &times; 8 grid</p>
+      <div class="cell__stage">
+        <div class="construction"><svg><use href="#mark-b"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lockups">
+    <div class="cell">
+      <p class="cell__label">Horizontal lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-h">
+          <svg><use href="#mark-b"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Stacked lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-v">
+          <svg><use href="#mark-b"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Avatar</p>
+      <div class="cell__stage">
+        <div class="avatar"><svg><use href="#mark-b"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tests">
+    <div class="cell">
+      <p class="cell__label">Small sizes</p>
+      <div class="cell__stage">
+        <div class="sizes">
+          <div class="size"><svg class="s16"><use href="#mark-b"></use></svg><span>16</span></div>
+          <div class="size"><svg class="s24"><use href="#mark-b"></use></svg><span>24</span></div>
+          <div class="size"><svg class="s32"><use href="#mark-b"></use></svg><span>32</span></div>
+        </div>
+      </div>
+      <div class="tab">
+        <svg><use href="#mark-b"></use></svg>
+        <span>BuildMachinesLab &mdash; Making hard&hellip;</span>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Inverted</p>
+      <div class="cell__stage">
+        <div class="invert">
+          <svg><use href="#mark-b"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Single colour</p>
+      <div class="cell__stage">
+        <div class="flat">
+          <svg class="flat__ink"><use href="#mark-b"></use></svg>
+          <svg class="flat__paper"><use href="#mark-b"></use></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dl class="geometry">
+    <div><dt>Grid</dt><dd>32 &times; 32 units, solid fill</dd></div>
+    <div><dt>Arch</dt><dd>Outer radius 14, inner radius 8, centred at (16, 20)</dd></div>
+    <div><dt>Keystone</dt><dd>Cut through the band at the crown, edges following both arcs</dd></div>
+    <div><dt>Risk</dt><dd>The heaviest of the three; at 16px the keystone narrows to a slit</dd></div>
+  </dl>
+</section>
+
+<!-- =============================== PLATE C =============================== -->
+<section class="plate wrap">
+  <div class="plate__head">
+    <div>
+      <div class="plate__id">
+        <span class="plate__letter">C</span>
+        <h2 class="plate__name">Fulcrum</h2>
+      </div>
+      <p class="plate__concept">
+        A beam resting on a knife edge &mdash; the oldest machine there is, and
+        the whole argument for building infrastructure.
+      </p>
+    </div>
+
+    <div>
+      <p class="plate__why">
+        Infrastructure is leverage. A lever does not add force; it lets a small
+        effort move something far heavier by giving it something to push
+        against. That is precisely the case for three researchers releasing
+        environments and benchmarks: the work is small, what it moves is not.
+      </p>
+      <p class="plate__why">
+        The second reading is the one that makes it right for this lab: a beam
+        on a knife edge is a <em>balance</em>, the instrument you weigh things
+        with. Leverage and measurement in one form &mdash; building the thing,
+        and evaluating against it. The triangle is deliberately narrow; a wide
+        one becomes a seesaw.
+      </p>
+    </div>
+  </div>
+
+  <div class="specimen">
+    <div class="cell">
+      <p class="cell__label">Primary mark</p>
+      <div class="cell__stage">
+        <svg class="mark-lg"><use href="#mark-c"></use></svg>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Construction &mdash; 8 &times; 8 grid</p>
+      <div class="cell__stage">
+        <div class="construction"><svg><use href="#mark-c"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lockups">
+    <div class="cell">
+      <p class="cell__label">Horizontal lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-h">
+          <svg><use href="#mark-c"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Stacked lockup</p>
+      <div class="cell__stage">
+        <div class="lockup-v">
+          <svg><use href="#mark-c"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Avatar</p>
+      <div class="cell__stage">
+        <div class="avatar"><svg><use href="#mark-c"></use></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tests">
+    <div class="cell">
+      <p class="cell__label">Small sizes</p>
+      <div class="cell__stage">
+        <div class="sizes">
+          <div class="size"><svg class="s16"><use href="#mark-c"></use></svg><span>16</span></div>
+          <div class="size"><svg class="s24"><use href="#mark-c"></use></svg><span>24</span></div>
+          <div class="size"><svg class="s32"><use href="#mark-c"></use></svg><span>32</span></div>
+        </div>
+      </div>
+      <div class="tab">
+        <svg><use href="#mark-c"></use></svg>
+        <span>BuildMachinesLab &mdash; Making hard&hellip;</span>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Inverted</p>
+      <div class="cell__stage">
+        <div class="invert">
+          <svg><use href="#mark-c"></use></svg>
+          <span class="wordmark">BuildMachinesLab</span>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="cell__label">Single colour</p>
+      <div class="cell__stage">
+        <div class="flat">
+          <svg class="flat__ink"><use href="#mark-c"></use></svg>
+          <svg class="flat__paper"><use href="#mark-c"></use></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dl class="geometry">
+    <div><dt>Grid</dt><dd>32 &times; 32 units; solid fulcrum, 2-unit beam</dd></div>
+    <div><dt>Fulcrum</dt><dd>12 wide by 14 tall &mdash; taller than wide, so it reads as a knife edge</dd></div>
+    <div><dt>Beam</dt><dd>Pivots on the apex at (16, 11); rise of 7 across the full width</dd></div>
+    <div><dt>Risk</dt><dd>The tilt has to stay shallow &mdash; steepen it and the balance reads as tipping over rather than poised</dd></div>
+  </dl>
+</section>
+
+<!-- ============================== COMPARISON ============================= -->
+<section class="plate wrap">
+  <p class="eyebrow">Side by side</p>
+  <h2 class="plate__name" style="margin-top:1.1rem">At the size that actually decides it.</h2>
+  <p class="plate__concept" style="margin-top:0.85rem">
+    Most people will meet this mark as a 16-pixel favicon or a repository
+    avatar. Judge it here before judging it at 140 pixels.
+  </p>
+
+  <div class="compare">
+    <div class="compare__cell">
+      <div class="compare__row">
+        <div class="size"><svg class="s16"><use href="#mark-a"></use></svg><span>16</span></div>
+        <div class="size"><svg class="s24"><use href="#mark-a"></use></svg><span>24</span></div>
+        <div class="size"><svg class="s32"><use href="#mark-a"></use></svg><span>32</span></div>
+      </div>
+      <p class="compare__name">A &mdash; Span</p>
+      <p class="compare__note">Reads as construction. Widest, so weakest in a square.</p>
+    </div>
+    <div class="compare__cell">
+      <div class="compare__row">
+        <div class="size"><svg class="s16"><use href="#mark-b"></use></svg><span>16</span></div>
+        <div class="size"><svg class="s24"><use href="#mark-b"></use></svg><span>24</span></div>
+        <div class="size"><svg class="s32"><use href="#mark-b"></use></svg><span>32</span></div>
+      </div>
+      <p class="compare__name">B &mdash; Keystone</p>
+      <p class="compare__note">Strongest silhouette. Solid mass carries saffron best.</p>
+    </div>
+    <div class="compare__cell">
+      <div class="compare__row">
+        <div class="size"><svg class="s16"><use href="#mark-c"></use></svg><span>16</span></div>
+        <div class="size"><svg class="s24"><use href="#mark-c"></use></svg><span>24</span></div>
+        <div class="size"><svg class="s32"><use href="#mark-c"></use></svg><span>32</span></div>
+      </div>
+      <p class="compare__name">C &mdash; Fulcrum</p>
+      <p class="compare__note">Simplest shape, sharpest idea. Holds at 16px.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ COLOUR =============================== -->
+<section class="plate wrap">
+  <p class="eyebrow">Colour</p>
+  <h2 class="plate__name" style="margin-top:1.1rem">Saffron, and nothing black.</h2>
+  <p class="plate__concept" style="margin-top:0.85rem">
+    True saffron is bright enough that it fails as text on a white ground &mdash;
+    around 2:1 against paper, where 4.5:1 is the readable threshold. So the
+    light theme uses a deepened saffron for the wordmark and the dark theme uses
+    the true one. Same colour, two grounds. The dark tone is a warm brown, never
+    black.
+  </p>
+
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#c2570c"></div>
+      <p class="swatch__name">Saffron / deep</p>
+      <p class="swatch__hex">#C2570C</p>
+      <p class="swatch__note">Wordmark and mark on light grounds. 4.4:1 on paper.</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#ff9933"></div>
+      <p class="swatch__name">Saffron / true</p>
+      <p class="swatch__hex">#FF9933</p>
+      <p class="swatch__note">Wordmark and mark on dark grounds. 8.2:1 on the dark tone.</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#241e19"></div>
+      <p class="swatch__name">Warm dark</p>
+      <p class="swatch__hex">#241E19</p>
+      <p class="swatch__note">Body text and dark tiles. Brown-biased, not black.</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#fcfbf9"></div>
+      <p class="swatch__name">Paper</p>
+      <p class="swatch__hex">#FCFBF9</p>
+      <p class="swatch__note">The light ground. Warm, so saffron sits in it rather than on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RECOMMENDATION =========================== -->
+<section class="rec wrap">
+  <p class="eyebrow">Recommendation</p>
+  <h2>B. It is the only one that is an idea and a shape at the same time.</h2>
+
+  <div class="rec__grid">
+    <div>
+      <p>
+        <strong>B (Keystone)</strong> is the recommendation. The arch gives you a
+        solid mass, which is what saffron needs to look like a brand colour
+        rather than a highlight &mdash; the two stroke-based marks go thin and
+        pale at small sizes, this one does not. And the cut-out keystone means
+        the mark is doing the arguing for you: the structure stands because of
+        the piece that was shared.
+      </p>
+      <p>
+        <strong>C (Fulcrum)</strong> has the sharpest idea of the three
+        &mdash; infrastructure as leverage, and a balance as the thing you
+        measure against &mdash; and it is the simplest shape, so it holds at
+        small sizes as well as B does. It is the one to take if you want the
+        identity to feel like an instrument rather than a structure.
+      </p>
+      <p>
+        <strong>A (Span)</strong> is the most literal about infrastructure and
+        reads instantly as engineering. Its weakness is proportion: it is wide
+        and low, so it sits awkwardly in the square crops that GitHub, favicons,
+        and social profiles force on you.
+      </p>
+    </div>
+
+    <div class="adopt">
+      <h3>Where things stand</h3>
+      <ul>
+        <li>
+          <b>01</b>
+          <span>The site already runs the saffron wordmark and the warm dark
+            palette. Nothing on it is black.</span>
+        </li>
+        <li>
+          <b>02</b>
+          <span>The nav is wordmark-only for now &mdash; a saffron wordmark
+            standing alone is a complete identity, a placeholder glyph is not.</span>
+        </li>
+        <li>
+          <b>03</b>
+          <span>Tell me the letter and it goes into
+            <code>src/components/Nav.astro</code> and
+            <code>public/favicon.svg</code>. All three are already clean SVG.</span>
+        </li>
+        <li>
+          <b>04</b>
+          <span>Nothing is locked &mdash; stroke weight, proportion, and how much
+            of the mark carries saffron are all still open.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

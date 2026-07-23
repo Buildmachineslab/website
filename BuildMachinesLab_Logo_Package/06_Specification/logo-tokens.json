@@ -1,0 +1,86 @@
+{
+  "name": "BuildMachinesLab",
+  "version": "1.0 reconstructed vector master",
+  "colors": {
+    "saffron": {
+      "hex": "#FF5A00",
+      "rgb": [
+        255,
+        90,
+        0
+      ],
+      "cmyk_approx": [
+        0,
+        65,
+        100,
+        0
+      ]
+    },
+    "carbon": {
+      "hex": "#111111",
+      "rgb": [
+        17,
+        17,
+        17
+      ],
+      "cmyk_approx": [
+        0,
+        0,
+        0,
+        93
+      ]
+    },
+    "warm_white": {
+      "hex": "#FAFAF7",
+      "rgb": [
+        250,
+        250,
+        247
+      ]
+    },
+    "white": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "symbol": {
+    "square_side": 44,
+    "diagonal_step": 34,
+    "positions": [
+      [
+        0,
+        68
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        68,
+        0
+      ]
+    ],
+    "seam": {
+      "from": [
+        18,
+        94
+      ],
+      "to": [
+        94,
+        18
+      ],
+      "width": 3
+    },
+    "clear_space_minimum": "44 units on every side"
+  },
+  "wordmark": {
+    "reference_typeface": "Comfortaa Bold",
+    "font_size_master": 150,
+    "letter_spacing_master": -5,
+    "production_master": "use outlined SVG; editable SVG is supplied only for controlled editing"
+  }
+}

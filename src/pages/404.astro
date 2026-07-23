@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+
+<Base title="Page not found" description="That page does not exist.">
+  <div class="wrap nf">
+    <div class="text-col">
+      <h1 class="h2">That page does not exist.</h1>
+
+      <ul class="nf__list">
+        {
+          projects.map((project) => (
+            <li class="nf__item">
+              <a class="link" href={`/projects/${project.slug}`}>
+                {project.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="small nf__home"><a class="link" href="/">← Back to home</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 8rem);
+  }
+
+  .nf__list {
+    margin-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .nf__item {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  .nf__home {
+    margin-top: 2.5rem;
+  }
+</style>

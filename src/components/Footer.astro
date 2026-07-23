@@ -1,0 +1,47 @@
+---
+import { site, collaborate } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p class="small foot__invite">
+      {collaborate.invite}
+      <a class="link" href="/collaborate">Propose a collaboration</a>.
+      {site.email && (
+        <>
+          {' '}Or write to <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.
+        </>
+      )}
+    </p>
+
+    <p class="mono foot__fine">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding-block: 1.1rem;
+  }
+
+  /* One row: invitation left, © right. */
+  .foot__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+
+  .foot__invite {
+    color: var(--ink-2);
+  }
+
+  .foot__fine {
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+</style>

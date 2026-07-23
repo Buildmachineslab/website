@@ -1,0 +1,15 @@
+# Normalise line endings in the repository to LF regardless of the checkout
+# platform. Without this, a commit made on Windows shows every file as modified
+# when the repo is cloned on Linux or macOS.
+* text=auto eol=lf
+
+# Binary assets — never touch these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.eps binary
+*.pdf binary
+*.ico binary

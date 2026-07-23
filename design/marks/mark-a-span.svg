@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- BuildMachinesLab mark A "Span": a Warren truss. Triangulation is the
+       grammar of built infrastructure — a light structure that carries a load
+       far heavier than itself. Both chords run the full width; stopping the
+       top chord at the apexes turns it into two mountains. -->
+  <style>
+    .s { fill: none; stroke: #c2570c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) { .s { stroke: #ff9933; } }
+  </style>
+  <path class="s" d="M2 10h28" />
+  <path class="s" d="M2 22h28" />
+  <path class="s" d="M2 22 9 10l7 12 7-12 7 12" />
+</svg>
