@@ -31,9 +31,17 @@
   //
   // The workers.dev subdomain is switched off below so the site has exactly
   // one public address and search engines cannot index a duplicate of it.
+  // Both hostnames are registered. A Worker only answers for names it has a
+  // route for, so without the www entry that hostname returns 522 even though
+  // its CNAME resolves. Canonical URLs in the HTML all point at the apex
+  // (see `site` in astro.config.mjs), so search engines consolidate on it.
   "routes": [
     {
       "pattern": "buildmachineslab.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.buildmachineslab.com",
       "custom_domain": true
     }
   ],
