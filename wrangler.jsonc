@@ -22,5 +22,21 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+
+  // Serve the real domain. `custom_domain: true` makes Cloudflare create and
+  // manage the DNS record for the apex itself, replacing the old A record that
+  // pointed at 203.192.233.29 — a host that stopped serving (TCP 443 open but
+  // the TLS handshake fails, port 80 closed).
+  //
+  // The workers.dev subdomain is switched off below so the site has exactly
+  // one public address and search engines cannot index a duplicate of it.
+  "routes": [
+    {
+      "pattern": "buildmachineslab.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }
