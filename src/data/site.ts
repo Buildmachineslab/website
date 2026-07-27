@@ -47,11 +47,9 @@ export const site = {
    *  hide themselves rather than point at an empty account. */
   github: null as string | null,
 
-  /** TODO: paste the Formspree endpoint (https://formspree.io/f/xxxxxxx).
-   *  Host-agnostic, so it keeps working on Vercel, Netlify or Hostinger.
-   *  While empty, the collaborate page shows the form in a clearly disabled
-   *  state instead of silently dropping submissions. */
-  formEndpoint: '' as string,
+  /** Formspree endpoint for collaboration proposals.
+   *  Host-agnostic, so it keeps working on Vercel, Netlify or Hostinger. */
+  formEndpoint: 'https://formspree.io/f/xpqvklvp' as string,
 } as const;
 
 /** Collaboration page copy — section 14. */
