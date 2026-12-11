@@ -1,5 +1,5 @@
 /**
- * The three projects. Presented as co-equal case studies — no flagship.
+ * The five workshop projects. Presented as co-equal case studies — no flagship.
  *
  * SAME RULE AS site.ts: `null` means "not yet verified", and the components
  * omit null fields completely. Never replace a null with a plausible guess —
@@ -63,6 +63,48 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'beyond-sum-of-costs-ea-lns',
+    // Exact title from arXiv:2611.38760v1 (main.tex).
+    title: 'Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF',
+    kind: 'Execution-aware planner',
+    summary:
+      'An anytime large-neighborhood search optimizer targeting realized MAPF execution time rather than discrete sum-of-costs alone.',
+    // Every figure below is quoted directly from arXiv:2611.38760v1.
+    description:
+      'Execution-Aware Large Neighborhood Search (EA-LNS) is an anytime MAPF repair optimizer that re-routes agent neighborhoods against an analytical Action Dependency Graph completion-time estimate, scoring accepted plans in the SMART kinodynamic simulator. Across four MovingAI maps at team sizes up to 200 agents, EA-LNS matches an optimal rotation-aware planner on open maps, surpasses it on congested warehouse layouts beyond its solvable team-size range, and cuts average execution time by 19–53% over an equal-budget MAPF-LNS2 baseline across all 345 paired instances.',
+    problem: null,
+    built: null,
+    matters: null,
+    facts: [
+      { label: 'Research question', value: null },
+      { label: 'Method', value: null },
+      { label: 'Evaluation simulator', value: null },
+      { label: 'Maps & scale', value: null },
+      { label: 'Baselines', value: null },
+      { label: 'Main contribution', value: null },
+    ],
+    statusLine:
+      'Accepted for oral presentation at the Sampling-Based Optimization in Robotics workshop, RSS 2026. Code is open-sourced on GitHub.',
+    links: {
+      paper: 'https://arxiv.org/abs/2611.38760',
+      video: null,
+      repo: 'https://github.com/Buildmachineslab/EA-LNS',
+      docs: null,
+      dataset: null,
+    },
+    // Fig. 1 from arXiv:2611.38760v1 (figures/fig2_scaling.pdf), rendered at 300 DPI.
+    media: {
+      type: 'image',
+      src: '/projects/ea-lns/scaling-aet-v1.png',
+      alt: 'SMART average execution time versus number of agents across random, warehouse, room and maze MovingAI maps, comparing MAPF-LNS2, EA-LNS and an optimal rotation planner.',
+      caption:
+        'SMART average execution time vs. team size across all four MovingAI maps. EA-LNS (blue) stays below equal-budget MAPF-LNS2 (grey) and scales past where the optimal rotation planner (red) stops solving.',
+      thumbFit: 'contain',
+    },
+    figures: [],
+  },
+
+  {
     slug: 'chilean-mine-digital-twin',
     // Exact title from the paper's own title page (MineXplore_v4_compressed.pdf).
     title:
@@ -93,13 +135,13 @@ export const projects: Project[] = [
     // Robotics, Reinforcement Learning and Search (Xplore)". Workshop, not
     // main track — the distinction must survive any future rewording.
     statusLine:
-      'Accepted at the Xplore workshop, ICRA 2026. Documentation in progress; open-source release in preparation.',
+      'Accepted at the Xplore workshop, ICRA 2026. MuJoCo environment and RL workflows are open-sourced on GitHub.',
     // arXiv:2606.04569, supplied by the user 2026-07-23 and checked against the
     // abstract page: title and all three authors match this entry exactly.
     links: {
       paper: 'https://arxiv.org/abs/2606.04569',
       video: null,
-      repo: null,
+      repo: 'https://github.com/Buildmachineslab/MineXplore',
       docs: null,
       dataset: null,
     },
@@ -123,9 +165,8 @@ export const projects: Project[] = [
 
   {
     slug: 'hong-kong-tunnel-digital-twin',
-    // Exact `title:` field from CITATION.cff. NOTE: this is a *software*
-    // citation (type: software), not a paper — there is no Subterra paper.
-    title: 'Subterra: A LiDAR-Validated Benchmark for GNSS-Denied Tunnel Navigation in MuJoCo',
+    // Exact title from arXiv:2611.38817v1.
+    title: 'Subterra: An Open-Source Validated Benchmark for GNSS-Denied Tunnel Navigation',
     kind: 'Digital-twin environment',
     summary: 'A complex tunnel environment developed for robotics and autonomy research.',
     // Sourced from README.md, CITATION.cff and mujoco/validation/pipeline.html.
@@ -152,14 +193,11 @@ export const projects: Project[] = [
     // Venue confirmed by the user 2026-07-23 from the RSS submission page:
     // RSS 2026 Workshop WPCIS, submitted 06 Jun 2026, CC BY 4.0.
     statusLine:
-      'Accepted at the WPCIS workshop, RSS 2026. Public benchmark repository available (CC-BY-4.0).',
+      'Accepted at the WPCIS workshop, RSS 2026. Benchmark repository is open-sourced on GitHub (CC-BY-4.0).',
     links: {
-      paper: null,
+      paper: 'https://arxiv.org/abs/2611.38817',
       video: null,
-      // Subterra benchmark, hosted on Badri's GitHub account. Authorship is
-      // equal contribution across all three (Abhishek S, Badrikanath Praharaj,
-      // Sreeram MV — per the RSS 2026 poster byline), not a sole author.
-      repo: 'https://github.com/Badri1401/Tunnel_RSS',
+      repo: 'https://github.com/Buildmachineslab/Subterra',
       docs: null,
       dataset: null,
     },
@@ -213,13 +251,11 @@ export const projects: Project[] = [
     // ICRA 2026, "Multi-Agent Robotic Systems: Real-World Collaboration and
     // Interaction Workshop". Workshop, not main track.
     statusLine:
-      'Accepted at the Multi-Agent Robotic Systems workshop, ICRA 2026. 480-trial hardware corpus; dataset release planned.',
-    // arXiv id from the Scholar record supplied by the user 2026-07-23
-    // (arXiv:2606.04746). The only project with a public paper link so far.
+      'Accepted at the Multi-Agent Robotic Systems workshop, ICRA 2026. Code and 480-trial hardware dataset are open-sourced on GitHub.',
     links: {
       paper: 'https://arxiv.org/abs/2606.04746',
       video: null,
-      repo: null,
+      repo: 'https://github.com/Buildmachineslab/CADENCE',
       docs: null,
       dataset: null,
     },
@@ -267,11 +303,11 @@ export const projects: Project[] = [
     // "accepted at Uncertainty in Open-World Robotics Workshop in conjunction
     // with ICRA 2026". Workshop, not main track.
     statusLine:
-      'Accepted at the Uncertainty in Open-World Robotics workshop, ICRA 2026.',
+      'Accepted at the Uncertainty in Open-World Robotics workshop, ICRA 2026. ROS 2 Humble code and rosbag2 corpus are open-sourced on GitHub.',
     links: {
       paper: 'https://arxiv.org/abs/2606.04853',
       video: null,
-      repo: null,
+      repo: 'https://github.com/Buildmachineslab/SENTINEL',
       docs: null,
       dataset: null,
     },

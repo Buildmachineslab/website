@@ -43,11 +43,11 @@ export interface Member {
 // wait for the team to confirm rather than being guessed.
 export const members: Member[] = [
   {
-    name: 'Abhishek S',
+    name: 'Abhishek Seetharamu',
     role: 'Researcher, BuildMachinesLab',
-    affiliation: null, // TODO — confirm wording (his site: PES University BTech CS + IISc research intern)
-    interests: [],
-    contribution: null, // TODO — confirm what he led
+    affiliation: 'Project Associate, Indian Institute of Science (IISc)',
+    interests: ['Learning-Based Control', 'Multi-Agent RL', 'Agile Robotics', 'SLAM'],
+    contribution: null,
     photo: null,
     links: {
       scholar: 'https://scholar.google.com/citations?user=4DxQJjsAAAAJ',

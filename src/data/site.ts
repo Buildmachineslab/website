@@ -19,20 +19,20 @@ export const site = {
   description:
     'BuildMachinesLab is an independent robotics lab that builds environments and real-world datasets for robot learning and open-sources what it builds.',
 
-  /** Publication record. Verified 2026-07-23 from the team's Google Scholar
-   *  entries, the RSS submission page, and each arXiv record — venue
-   *  confirmed per paper:
-   *    MineXplore → ICRA 2026, Xplore workshop
-   *    CADENCE    → ICRA 2026, Multi-Agent Robotic Systems workshop
-   *    SENTINEL   → ICRA 2026, Uncertainty in Open-World Robotics workshop
-   *    Subterra   → RSS 2026, WPCIS workshop
+  /** Publication record. Verified from Google Scholar, arXiv, and workshop
+   *  acceptances:
+   *    Beyond Sum-of-Costs → RSS 2026, SBO workshop (Oral)
+   *    Subterra            → RSS 2026, WPCIS workshop
+   *    MineXplore          → ICRA 2026, Xplore workshop
+   *    CADENCE             → ICRA 2026, Multi-Agent Robotic Systems workshop
+   *    SENTINEL            → ICRA 2026, Uncertainty in Open-World Robotics workshop
    *
    *  COUNT THIS AGAINST `projects` WHENEVER A PAPER IS ADDED — the line is
    *  a claim about how many there are, so a stale number is a false one.
    *
    *  MUST say "workshop papers". Shortening this to "papers at ICRA 2026"
    *  would imply main-track acceptance, which is not what happened. */
-  publications: 'Four workshop papers, 2026 — three at ICRA, one at RSS.',
+  publications: 'Five workshop papers, 2026 — three at ICRA, two at RSS (including one oral).',
 
   /** ---- Contact & external presence. Fill in as they become real. ---- */
 
@@ -43,9 +43,8 @@ export const site = {
    *  the site publicly before that is done. */
   email: 'robots@buildmachineslab.com' as string | null,
 
-  /** TODO: GitHub org URL. Leave null until a public profile exists — links
-   *  hide themselves rather than point at an empty account. */
-  github: null as string | null,
+  /** Public GitHub organization hosting all open-source paper repositories. */
+  github: 'https://github.com/Buildmachineslab' as string | null,
 
   /** Formspree endpoint for collaboration proposals.
    *  Host-agnostic, so it keeps working on Vercel, Netlify or Hostinger. */
