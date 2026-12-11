@@ -92,16 +92,27 @@ export const projects: Project[] = [
       docs: null,
       dataset: null,
     },
-    // Fig. 1 from arXiv:2611.38760v1 (figures/fig2_scaling.pdf), rendered at 300 DPI.
+    // Illustrative side-by-side warehouse schematic for the homepage & hero;
+    // the paper's empirical scaling figure (Fig. 1, fig2_scaling.pdf) sits below
+    // in `figures` on the project page.
     media: {
       type: 'image',
-      src: '/projects/ea-lns/scaling-aet-v1.png',
-      alt: 'SMART average execution time versus number of agents across random, warehouse, room and maze MovingAI maps, comparing MAPF-LNS2, EA-LNS and an optimal rotation planner.',
+      src: '/projects/ea-lns/ea-lns-overview-v2.png',
+      alt: 'Side-by-side warehouse MAPF schematic comparing a sum-of-costs optimal plan (14 turns and Type-2 blocking in the shared central spine) with an EA-LNS repaired plan of identical sum-of-costs (SoC = 40, 3 turns, decoupled parallel corridors).',
       caption:
-        'SMART average execution time vs. team size across all four MovingAI maps. EA-LNS (blue) stays below equal-budget MAPF-LNS2 (grey) and scales past where the optimal rotation planner (red) stops solving.',
+        'Illustrative warehouse MAPF comparison: two plans with identical discrete sum-of-costs (SoC = 40) can differ sharply in 90° rotations and Type-2 ADG blocking. EA-LNS repairs agent neighborhoods toward lower estimated execution time.',
       thumbFit: 'contain',
     },
-    figures: [],
+    figures: [
+      {
+        type: 'image',
+        src: '/projects/ea-lns/scaling-aet-v1.png',
+        alt: 'SMART average execution time versus number of agents across random, warehouse, room and maze MovingAI maps, comparing MAPF-LNS2, EA-LNS and an optimal rotation planner.',
+        caption:
+          'SMART average execution time vs. team size across all four MovingAI maps (Fig. 1, arXiv:2611.38760). EA-LNS (blue) stays below equal-budget MAPF-LNS2 (grey) and scales past where the optimal rotation planner (red) stops solving.',
+        thumbFit: 'contain',
+      },
+    ],
   },
 
   {
